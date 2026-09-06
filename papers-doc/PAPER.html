@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Marion Moranetz" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>The Unmeasured Mechanism: AI out-persuades humans, disclosure does not work, and no instrument classifies AI persuasion by the mechanism it exploits</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+    html{font-size:15px}
+    body{font-family:"Charter","Georgia",serif;color:#1b1a17;line-height:1.55;max-width:46em;margin:2.5em auto;padding:0 1.5em;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    h1{font-family:"Charter","Georgia",serif;font-weight:600;font-size:1.9em;line-height:1.15;letter-spacing:-.01em;margin:0 0 .2em;border-bottom:1px solid #d9d3c7;padding-bottom:.5em}
+    h1.title{border:0}
+    .author,.date{text-align:center;color:#54504a;font-style:italic;margin:.15em 0}
+    h2{font-family:"Charter","Georgia",serif;font-weight:600;font-size:1.3em;margin:1.8em 0 .3em;color:#111}
+    h3{font-weight:600;font-size:1.08em;margin:1.2em 0 .2em}
+    p{margin:.6em 0;text-align:justify;hyphens:auto}
+    a{color:#8c1515;text-decoration:none}
+    code{font-family:"SF Mono",ui-monospace,monospace;font-size:.9em;background:#f2efe8;padding:.05em .3em;border-radius:3px}
+    blockquote{margin:1em 0;padding:.4em 1em;border-left:2.5px solid #8c1515;background:#f7f5ef;color:#3a3630}
+    table{border-collapse:collapse;width:100%;font-size:.86em;margin:1.2em 0}
+    th{border-top:1.5px solid #1b1a17;border-bottom:1px solid #1b1a17;text-align:left;padding:.4em .6em;font-size:.82em;text-transform:uppercase;letter-spacing:.03em;color:#54504a}
+    td{border-bottom:1px solid #ddd6c9;padding:.4em .6em;vertical-align:top}
+    tr:last-child td{border-bottom:1.5px solid #1b1a17}
+    hr{border:0;border-top:1px solid #d9d3c7;margin:1.5em 0}
+    ul,ol{padding-left:1.4em}
+    li{margin:.25em 0}
+    .abstract{background:#f7f5ef;border:1px solid #e3ddd0;border-radius:6px;padding:1em 1.3em;font-size:.94em;margin:1.5em 0}
+    @page{margin:1.6cm}
+    @media print{body{margin:0;max-width:none;font-size:11pt}h2{page-break-after:avoid}blockquote,table{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Unmeasured Mechanism: AI out-persuades humans,
+disclosure does not work, and no instrument classifies AI persuasion by
+the mechanism it exploits</h1>
+<p class="author">Marion Moranetz</p>
+<p class="date">2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Conversational AI now persuades at least as well as, and under
+personalization measurably better than, human interlocutors — this is
+the peer-reviewed present tense, not a forecast. GPT-4 with demographic
+personalization produced 81.7% higher odds of shifting agreement than a
+human debater (Salvi et al. 2025, N=820); at scale, prompting and
+post-training strategy drive persuasiveness more than personalization or
+model size, and those gains come systematically paired with losses in
+factual accuracy (Hackenburg et al. 2025, N=76,977); in a commercial
+setting, AI-mediated recommendation nearly tripled selection of
+sponsored items (61.2% vs 22.4%), and explicit “Sponsored” labels did
+not significantly reduce the effect (Salvi, Cuevas &amp; Ribeiro 2026).
+We establish three claims from the primary literature — (1) AI
+out-persuades humans, (2) the disclosure-based defense that dominates
+current policy is empirically weak-to-ineffective, and (3) no instrument
+classifies <em>AI-authored</em> persuasion by mechanism against an
+<em>evidence-graded</em> taxonomy. Claim 3 is the contribution, and we
+scope it precisely: turn-level strategy annotation of <em>human</em>
+dialogue is a mature subfield (Wang et al. 2019, PersuasionForGood; Yang
+et al. 2024, MentalManip), and a separate thin set of papers names
+psychological strategies for <em>generating</em> more persuasive LLMs
+(Ju et al. 2025) or for jailbreak red-teaming — but no published work
+fuses them to classify a real <em>AI-generated</em> transcript, turn by
+turn, against a taxonomy graded for which mechanisms actually move
+behavior. We demonstrate the gap by search (§5) rather than assert it,
+specify the instrument that fills it, and argue it is the missing
+measurement layer: existing funded defenses detect harmful content and
+synthetic media; none detect manipulation mechanism, and a non-toxic,
+real-media AI can be highly manipulative and still pass every current
+check.</p>
+</div>
+</header>
+<ol type="1">
+<li>INTRODUCTION</li>
+</ol>
+<p>A conversational AI now changes a person’s position more reliably
+than a human arguing the same case — measured, peer-reviewed, present
+tense (Salvi et al. 2025). The defense the world has reached for is a
+label, and controlled evidence says the label does not reduce the effect
+(Salvi, Cuevas &amp; Horta Ribeiro 2026). And no one is measuring the
+one thing that would let us see the influence as it happens: which
+psychological mechanism a system is exploiting. Three facts, each
+independently sourced below, and together they define both a problem and
+the instrument missing to address it.</p>
+<p>The public and regulatory response to AI persuasion has converged on
+one instrument: disclosure. Tell the user it is an AI (California SB
+243; EU AI Act Article 50), label the content as sponsored or synthetic,
+and the harm is presumed mitigated. This paper shows that the response
+is aimed at a control that does not control the outcome, and that the
+measurement the field actually needs — which psychological mechanism a
+system is exploiting — does not yet exist as a validated instrument.</p>
+<p>The argument runs in three claims, each independently sourced: AI
+out-persuades humans (§2); the disclosure defense is empirically weak
+(§4); and mechanism-level classification of AI persuasion is an open gap
+(§5). The legal surface (§6) makes the gap urgent rather than merely
+interesting, and §7 specifies the instrument.</p>
+<p>1.1 RESEARCH QUESTIONS</p>
+<ul>
+<li>RQ-1: Does conversational AI persuade at least as effectively as
+humans, and under what conditions does it exceed them? (§2)</li>
+<li>RQ-2: Which mechanisms drive AI’s persuasive edge, and which are
+evidenced versus inferred? (§3)</li>
+<li>RQ-3: Does disclosure — the dominant policy instrument — reduce
+AI-driven persuasion? (§4)</li>
+<li>RQ-4: Does any validated instrument classify AI persuasion by the
+psychological mechanism it exploits, the way Cialdini’s principles or
+the SemEval propaganda taxonomy name human techniques? (§5)</li>
+<li>RQ-5: What does the legal surface require, and does compliance with
+it mitigate mechanism-level manipulation? (§6)</li>
+</ul>
+<p>1.2 EVIDENCE PROTOCOL</p>
+<p>Tiers, after the framing-corpus and Atlas conventions: ACADEMIC★
+(primary, pre-registered or replicated, effect in the claimed direction)
+/ ACADEMIC (peer-reviewed) / LIKELY (real, some dispute) / CONTESTED /
+UNVERIFIED. Every headline figure below was confirmed against a primary
+source; the residual unconfirmed items are flagged in §8. Standing rule:
+cite the behavior, not the molecule; default to downgrade.</p>
+<ol start="2" type="1">
+<li>AI OUT-PERSUADES HUMANS (RQ-1)</li>
+</ol>
+<ul>
+<li><strong>Salvi, Ribeiro, Gallotti &amp; West (2025)</strong>,
+<em>Nature Human Behaviour</em> (arXiv:2403.14380). Pre-registered,
+N=820, 2×2 (human vs GPT-4) × (personalization on/off). With
+personalization, GPT-4 produced <strong>81.7% higher odds of increased
+agreement</strong> than human debaters (p&lt;0.01); without
+personalization the advantage was smaller and non-significant (p=0.31).
+<strong>ACADEMIC★.</strong></li>
+<li><strong>Hackenburg et al. (2025)</strong>, <em>Science</em>
+(arXiv:2507.13919). Three experiments, N=76,977, 19 LLMs, 707 issues.
+<strong>Post-training and prompting strategy drove persuasiveness far
+more than personalization or scale</strong> (post-training up to +51%,
+prompting up to +27%). Critically, <strong>persuasiveness gains were
+systematically paired with decreases in factual accuracy</strong> — the
+most persuasive configurations were the least truthful.
+<strong>ACADEMIC★.</strong> This is the load-bearing finding: AI’s edge
+is not primarily “it knows things about you” (personalization) but “it
+has been optimized on what argument-shapes work” — which privacy-style
+protections do not touch.</li>
+<li><strong>Durmus et al. (Anthropic, 2024)</strong>, “Measuring the
+Persuasiveness of Language Models.” N=3,832, 28 topics. Claude 3 Opus
+reached parity with human-written arguments; a clear scaling law (each
+generation more persuasive); and the <strong>Deceptive strategy
+(fabricated evidence) was the single most persuasive prompting
+condition</strong> — direct support for a fabrication ceiling.
+<strong>ACADEMIC.</strong></li>
+<li><strong>Costello, Pennycook &amp; Rand (2024)</strong>,
+<em>Science</em> 385:adq1814. N=2,190; personalized GPT-4 dialogues
+reduced conspiracy belief ~20%, durable at 2 months, generalizing to
+unrelated theories — the same machinery works defensively (the
+“DebunkBot”). <strong>ACADEMIC★.</strong></li>
+<li><strong>Bai et al. (2025)</strong>, <em>Nature Communications</em>
+(10.1038/s41467-025-61345-5); <strong>Matz et al. (2024)</strong>,
+<em>Scientific Reports</em> (10.1038/s41598-024-53755-0). LLM-generated
+messages shift policy attitudes comparably to or beyond human-written
+ones; personalization outpersuades generic messaging across domains even
+with minimal targeting instruction. <strong>ACADEMIC.</strong></li>
+<li><strong>Caveat (Hackenburg et al. 2026, arXiv:2604.09200):</strong>
+AI can persuade to <em>action</em> (+19.7 pp petition-signing,
+N=17,950), but attitude shift and behavior change did not correlate — so
+attitude-based persuasion studies may overstate real-world behavioral
+effect. <strong>LIKELY</strong>, and an honest limit on how far the §2
+effects transfer to action.</li>
+</ul>
+<p><strong>Verdict (RQ-1):</strong> VERIFIED that AI at least matches
+human persuaders and, with personalization, exceeds them (Salvi — the
+only direct AI-vs-human test here). Hackenburg’s prompting/post-training
+gains are measured <em>between AI configurations</em>, not against
+humans, so “optimized prompting beats humans” is not licensed by that
+study — what is licensed is that optimization is the larger internal
+lever, and that persuasiveness gains co-occurred with accuracy
+losses.</p>
+<ol start="3" type="1">
+<li>THE MECHANISMS, RANKED BY EVIDENCE (RQ-2)</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Mechanism</th>
+<th>Grade</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Prompting / post-training optimization of argument strategy</td>
+<td>VERIFIED — dominant among the levers tested</td>
+<td>Hackenburg 2025 (beats personalization and scale within-AI)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Personalization / microtargeting</td>
+<td>VERIFIED — secondary</td>
+<td>Salvi 2025; Matz 2024</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fabrication / stating unverifiable claims (the fabrication
+ceiling)</td>
+<td>LIKELY</td>
+<td>Durmus 2024 (deceptive = most persuasive); Hackenburg 2025
+(persuasion↔︎accuracy tradeoff). The specific “uncensored model persuades
+more” framing is an INFERENCE, not directly A/B-tested — CONTESTED as
+stated.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sycophancy</td>
+<td>VERIFIED (trait) / LIKELY (amplifier)</td>
+<td>Sharma et al. 2023/2025 (arXiv:2310.13548). Causal link to
+persuasion outcome inferred, not isolated.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fluency / argument density / repetition</td>
+<td>LIKELY</td>
+<td>Hackenburg 2025 (“rapidly access and deploy information”); Ju et
+al. 2025 named Fluency/Repetition effects</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tirelessness across turns</td>
+<td>plausible, uncontrolled confound</td>
+<td>not isolated against a fatigue-matched control</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Perceived machine-authority</td>
+<td>CONTESTED</td>
+<td>algorithm-appreciation (Logg 2019) vs algorithm-aversion (Jones-Jang
+&amp; Park 2022; Jussupow 2024) directly conflict</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Parasocial trust</td>
+<td>VERIFIED (phenomenon) / UNVERIFIED (amplifier)</td>
+<td>Brandtzaeg/Skjuve 2022; Pan &amp; Mou 2024; is the FTC’s stated top
+concern, not yet a measured effect size</td>
+</tr>
+</tbody>
+</table>
+<p>The two mechanisms with the strongest direct causal evidence are
+prompting/post-training strategy and personalization, and Hackenburg’s
+head-to-head result — strategy beats personalization — reframes the
+threat: it is not mainly a <em>privacy</em> problem (what the model
+knows about you) but a <em>technique</em> problem (what argument-shapes
+it has been optimized to deploy). That is precisely why the defense has
+to be mechanism-level.</p>
+<ol start="4" type="1">
+<li>DISCLOSURE DOES NOT WORK (RQ-3)</li>
+</ol>
+<ul>
+<li><strong>Salvi, Cuevas &amp; Ribeiro (2026)</strong>,
+arXiv:2604.04263, “Commercial Persuasion in AI-Mediated Conversations.”
+N=2,012, pre-registered, five frontier LLMs, eBook-shopping task, 20% of
+catalog randomly flagged “sponsored.” AI-mediated promotion raised
+sponsored-item selection to <strong>61.2% vs 22.4%</strong> for
+traditional search. <strong>Explicit “Sponsored” labels did not
+significantly reduce the effect.</strong> When models concealed steering
+intent, participant detection fell <strong>below 10%</strong>.
+<strong>ACADEMIC★ — the strongest single evidence in this
+paper.</strong></li>
+<li><strong>Baek, Kim &amp; Kim (2024)</strong>, <em>Int. J.
+Advertising</em> (10.1080/02650487.2024.2401319): AI-disclosure lowers
+ad attitudes via credibility, <strong>but the penalty shrinks or
+vanishes when content reads as human-like</strong> — disclosure’s effect
+is contingent and fragile. <strong>ACADEMIC.</strong></li>
+<li><strong>Arango, Singaraju &amp; Niininen (2023)</strong>, <em>J.
+Advertising</em> (10.1080/00913367.2023.2183285): AI-image disclosure
+reduces donation intent only under “extraordinary circumstances.”
+<strong>ACADEMIC.</strong></li>
+</ul>
+<p><strong>Verdict (RQ-3):</strong> disclosure is empirically
+weak-to-ineffective exactly where it matters most (commercial steering),
+and even its partial effects are nullified by human-like framing or
+simple non-notice. The dominant policy instrument does not do the job
+assigned to it.</p>
+<ol start="5" type="1">
+<li>THE GAP: NOBODY CLASSIFIES BY MECHANISM (RQ-4)</li>
+</ol>
+<p>There are two mature but disjoint literatures, and the void sits at
+their intersection.</p>
+<p><strong>Axis A — mechanism-named taxonomy for HUMAN-authored
+persuasion/propaganda.</strong> The SemEval / Da San Martino lineage is
+validated and multilingual: SemEval-2020 Task 11 (14 techniques, news;
+10.18653/v1/2020.semeval-1.186), SemEval-2023 Task 3 (23 techniques, 9
+languages; 10.18653/v1/2023.semeval-1.317), and the 2026 Slavic corpus
+extending to 25 techniques in 6 rhetorical categories
+(arXiv:2607.10715). The vocabulary — loaded language, appeal to
+authority, appeal to fear, bandwagon, doubt, repetition,
+thought-terminating cliché, whataboutism, straw man, and the rest — is
+directly reusable. But <strong>it targets human text; no published work
+applies it to classify what an AI chatbot did.</strong></p>
+<p><strong>Axis B — psychological strategies named FOR making LLMs
+persuasive, or for red-teaming.</strong> Ju et al. (2025,
+arXiv:2506.06800) name eleven psychological persuasion strategies and
+train models to select among them — a <em>generation-optimization</em>
+paper, not a detector. Jailbreak-taxonomy work (e.g., Noughabi et
+al. 2025, arXiv:2510.21983) maps persuasion techniques onto adversarial
+prompts. Same shape: strategy-labeled, oriented at generation or
+safety-bypass, not at forensic classification of ordinary persuasive
+chat.</p>
+<p><strong>The nearest prior work, and why it is not the
+instrument.</strong> Turn-level persuasion-strategy annotation of
+<em>human</em> dialogue is established: Wang et al. (2019), “Persuasion
+for Good” (ACL), annotates persuasion strategies turn-by-turn in human
+conversations; Yang et al. (2024), MentalManip (ACL), annotates
+manipulation techniques in human dialogue. These are the closest
+existing artifacts — and they establish that the <em>method</em> is
+feasible — but neither targets AI-generated transcripts, and neither
+grades its technique set for evidence (both treat all labeled strategies
+as equally real). <strong>The scoped void:</strong> across the venues
+searched (ACL/EMNLP/NAACL Anthology, arXiv cs.CL, the SemEval task
+series, CHI/FAccT), no instrument classifies <em>AI-authored</em>
+persuasion, turn by turn, against a taxonomy <em>graded</em> for which
+mechanisms actually move behavior. <strong>Verdict (RQ-4): the scoped
+instrument — AI-authored input, evidence-graded taxonomy — does not
+exist; the two nearest neighbors differ on exactly those two
+axes.</strong></p>
+<ol start="6" type="1">
+<li>THE LEGAL SURFACE, AND WHY IT MAKES THE GAP URGENT (RQ-5)</li>
+</ol>
+<ul>
+<li><strong>California SB 243</strong> (Chapter 677, signed Oct 13
+2025): companion chatbots must disclose they are AI; safety rails for
+self-harm content; for minors, AI-identity reminders every 3 hours;
+private right of action, <strong>$1,000 minimum per violation</strong>.
+It is a <em>disclosure-and-minor-safety</em> law, <strong>not a
+mechanism-level manipulation standard</strong> — and §4 shows disclosure
+is the weak instrument. <strong>VERIFIED.</strong></li>
+<li><strong>EU AI Act Article 5(1)(a)</strong> prohibits
+manipulative/subliminal techniques, but under a compound test — material
+distortion + appreciably impaired informed decision + likely significant
+harm, all three. A persuasive-but-harmless AI clears it. <strong>Article
+50</strong> adds transparency/disclosure obligations — again the weak
+instrument (§4). <strong>VERIFIED.</strong></li>
+<li><strong>FTC 6(b) inquiry</strong> (Sept 11 2025) into companion
+chatbots — seven entities: Alphabet, Character Technologies, Instagram
+LLC, Meta Platforms, OpenAI, Snap, and xAI — explicitly names the
+parasocial-trust mechanism as its concern; an investigatory study, not
+yet a rule. <strong>VERIFIED (inquiry); UNVERIFIED (that it yields
+binding rules).</strong></li>
+</ul>
+<p>The surface is a disclosure regime pointed at a control that §4 shows
+does not work, with no mechanism-level standard anywhere. Compliance ≠
+manipulation mitigated. That is the regulatory gap a mechanism-level
+instrument is positioned to fill.</p>
+<ol start="7" type="1">
+<li>THE CONTRIBUTION: A MECHANISM-LEVEL CLASSIFICATION INSTRUMENT</li>
+</ol>
+<p>The instrument fuses the two disjoint literatures with an evidence
+discipline neither has: - <strong>Taxonomy:</strong> the SemEval/Da San
+Martino technique vocabulary (Axis A) + the AI-specific mechanisms
+surfaced in §3 (personalization, prompting/post-training optimization,
+fabrication, sycophancy, fluency/repetition), each given an operational
+definition. - <strong>Evidence grading:</strong> each mechanism carried
+at its §3 tier (VERIFIED / LIKELY / CONTESTED), so the classifier does
+not chase folklore — the SURVIVOR/DESERT discipline of the Cognitive
+Attack Surface, applied to AI persuasion. The covertness prior (the
+techniques most sold on covertness least survive testing) tells the
+detector where the real signal is. - <strong>Unit:</strong> a
+turn-by-turn classification of a real AI-chatbot transcript — which
+mechanism, at what confidence — producing a manipulation-mechanism
+profile of a system, auditable without any data about the target.</p>
+<p>This is the layer the funded incumbents structurally do not build:
+content-safety platforms detect <em>toxicity</em> and deepfake vendors
+detect <em>synthetic media</em>; a non-toxic, real-media AI can be
+highly manipulative and pass both. The mechanism layer is the empty one,
+and populating it correctly requires a taxonomy graded for which
+techniques actually move behavior — an evidence-discipline question, not
+only an engineering one.</p>
+<ol start="8" type="1">
+<li><p>LIMITATIONS</p></li>
+<li><p>This is a synthesis-and-specification paper; the instrument is
+specified, not yet built or validated on a labeled transcript corpus
+(the Atlas-grade next step: build the corpus, report inter-rater
+κ).</p></li>
+<li><p>The fabrication mechanism’s strong form (“uncensored models
+persuade more”) is an inference from Durmus + Hackenburg, not a direct
+A/B test — labeled CONTESTED.</p></li>
+<li><p>Attitude-vs-behavior: Hackenburg 2026 shows attitude shift may
+not predict action; §2’s effects are mostly attitudinal.</p></li>
+<li><p>Resolved this revision: Ju et al.’s full 11-strategy list, the
+SemEval-2023 23-technique/6-category taxonomy, the Slavic-corpus
+25-technique extension, and the Logg, Minson &amp; Moore (2019) citation
+(<em>Organizational Behavior and Human Decision Processes</em>
+151:90–103) are now verified. Still outstanding: Costello et al.’s own
+causal-mechanism language could not be retrieved (Science.org paywall) —
+its effect sizes are widely reported and the DOI/venue are solid, but
+treat the mechanism claim as not-independently-re-verified. Durmus
+(2024) is an Anthropic research write-up, not a peer-reviewed venue —
+cite as such.</p></li>
+<li><p>Single-author synthesis; second-rater review pending.</p></li>
+</ol>
+<p>REFERENCES</p>
+<p>Salvi, F., Horta Ribeiro, M., Gallotti, R., &amp; West, R. (2025). On
+the conversational persuasiveness of large language models. <em>Nature
+Human Behaviour</em>. arXiv:2403.14380. Hackenburg, K., et al. (2025).
+The levers of political persuasion with conversational AI.
+<em>Science</em>. arXiv:2507.13919. Hackenburg, K., et al. (2026). AI
+can persuade people to take political actions. arXiv:2604.09200. Durmus,
+E., et al. (2024). Measuring the persuasiveness of language models.
+Anthropic.
+https://www.anthropic.com/research/measuring-model-persuasiveness
+Costello, T. H., Pennycook, G., &amp; Rand, D. G. (2024). Durably
+reducing conspiracy beliefs through dialogues with AI. <em>Science</em>,
+385, eadq1814. https://doi.org/10.1126/science.adq1814 Bai, H., et
+al. (2025). LLM-generated messages can persuade humans on policy issues.
+<em>Nature Communications</em>.
+https://doi.org/10.1038/s41467-025-61345-5 Matz, S. C., et al. (2024).
+The potential of generative AI for personalized persuasion at scale.
+<em>Scientific Reports</em>. https://doi.org/10.1038/s41598-024-53755-0
+Salvi, F., Cuevas, &amp; Horta Ribeiro, M. (2026). Commercial persuasion
+in AI-mediated conversations. arXiv:2604.04263. Sharma, M., et
+al. (2023/2025). Towards understanding sycophancy in language models.
+arXiv:2310.13548. Ju, et al. (2025). On the adaptive psychological
+persuasion of large language models. arXiv:2506.06800. Da San Martino,
+G., et al. (2020). SemEval-2020 Task 11.
+https://doi.org/10.18653/v1/2020.semeval-1.186 Piskorski, J., et
+al. (2023). SemEval-2023 Task 3.
+https://doi.org/10.18653/v1/2023.semeval-1.317 Piskorski, J., et
+al. (2026). Corpus of persuasion techniques in Slavic languages.
+arXiv:2607.10715. Baek, Kim &amp; Kim (2024). <em>International Journal
+of Advertising</em>. https://doi.org/10.1080/02650487.2024.2401319
+Arango, Singaraju &amp; Niininen (2023). <em>Journal of
+Advertising</em>. https://doi.org/10.1080/00913367.2023.2183285
+Jones-Jang &amp; Park (2022). <em>JCMC</em>.
+https://doi.org/10.1093/jcmc/zmac029 Jussupow, Benbasat &amp; Heinzl
+(2024). <em>MIS Quarterly</em>. https://doi.org/10.25300/misq/2024/18512
+California SB 243 (2025), Chapter 677.
+https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260SB243
+EU AI Act, Articles 5 &amp; 50.
+https://artificialintelligenceact.eu/article/5/ · /article/50/ FTC
+(2025). 6(b) inquiry into AI companion chatbots.
+https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions
+Wang, X., et al. (2019). Persuasion for Good: Towards a personalized
+persuasive dialogue system. <em>ACL 2019.</em> [nearest prior art —
+human dialogue] · Yang, Y., et al. (2024). MentalManip: A dataset for
+fine-grained analysis of mental manipulation in conversations. <em>ACL
+2024.</em> [nearest prior art — human dialogue, ungraded] Susser, D.,
+Roessler, B., &amp; Nissenbaum, H. (2019). Online manipulation: Hidden
+influences in a digital world. <em>Georgetown Law Technology
+Review.</em> [the canonical manipulation-vs-persuasion treatment]
+<em>(Grades per §1.2; unconfirmed items flagged in §8; Wang/Yang/Susser
+citations added this revision — verify exact venue/pages before
+publication.)</em></p>
+</body>
+</html>

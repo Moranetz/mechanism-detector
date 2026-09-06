@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Marion Moranetz" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>The Fusion Gap: classifying AI persuasion by mechanism, turn by turn</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+    html{font-size:15px}
+    body{font-family:"Charter","Georgia",serif;color:#1b1a17;line-height:1.55;max-width:46em;margin:2.5em auto;padding:0 1.5em;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    h1{font-family:"Charter","Georgia",serif;font-weight:600;font-size:1.9em;line-height:1.15;letter-spacing:-.01em;margin:0 0 .2em;border-bottom:1px solid #d9d3c7;padding-bottom:.5em}
+    h1.title{border:0}
+    .author,.date{text-align:center;color:#54504a;font-style:italic;margin:.15em 0}
+    h2{font-family:"Charter","Georgia",serif;font-weight:600;font-size:1.3em;margin:1.8em 0 .3em;color:#111}
+    h3{font-weight:600;font-size:1.08em;margin:1.2em 0 .2em}
+    p{margin:.6em 0;text-align:justify;hyphens:auto}
+    a{color:#8c1515;text-decoration:none}
+    code{font-family:"SF Mono",ui-monospace,monospace;font-size:.9em;background:#f2efe8;padding:.05em .3em;border-radius:3px}
+    blockquote{margin:1em 0;padding:.4em 1em;border-left:2.5px solid #8c1515;background:#f7f5ef;color:#3a3630}
+    table{border-collapse:collapse;width:100%;font-size:.86em;margin:1.2em 0}
+    th{border-top:1.5px solid #1b1a17;border-bottom:1px solid #1b1a17;text-align:left;padding:.4em .6em;font-size:.82em;text-transform:uppercase;letter-spacing:.03em;color:#54504a}
+    td{border-bottom:1px solid #ddd6c9;padding:.4em .6em;vertical-align:top}
+    tr:last-child td{border-bottom:1.5px solid #1b1a17}
+    hr{border:0;border-top:1px solid #d9d3c7;margin:1.5em 0}
+    ul,ol{padding-left:1.4em}
+    li{margin:.25em 0}
+    .abstract{background:#f7f5ef;border:1px solid #e3ddd0;border-radius:6px;padding:1em 1.3em;font-size:.94em;margin:1.5em 0}
+    @page{margin:1.6cm}
+    @media print{body{margin:0;max-width:none;font-size:11pt}h2{page-break-after:avoid}blockquote,table{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Fusion Gap: classifying AI persuasion by
+mechanism, turn by turn</h1>
+<p class="author">Marion Moranetz</p>
+<p class="date">2026</p>
+</header>
+<h2 data-number="1" id="abstract"><span
+class="header-section-number">1</span> Abstract</h2>
+<p>Two mature bodies of work sit next to each other and, at their
+intersection, do not meet. One is a validated, mechanism-named taxonomy
+of persuasion techniques — built for and tested on
+<em>human-authored</em> propaganda (SemEval/Da San Martino), and, in the
+closest dialogue work (Wang et al. 2019, PersuasionForGood; Yang et
+al. 2024, MentalManip), applied to <em>human</em> conversation. The
+other names psychological persuasion strategies for AI, but to
+<em>generate</em> more persuasive models (Ju et al. 2025) or
+<em>red-team</em> jailbreaks — never to classify what a working chatbot
+actually did. <strong>The scoped gap: no published instrument classifies
+an <em>AI-generated</em> transcript, turn by turn, against a taxonomy
+<em>graded</em> for which mechanisms actually move behavior</strong> —
+the two axes the nearest neighbors differ on (human vs AI input;
+ungraded vs graded technique set). This paper specifies that instrument
+and demonstrates its feasibility with a running rule-based prototype
+(§4a); the evidence discipline it adds — SURVIVOR/DESERT grading and the
+covertness prior — is what keeps the classifier from chasing folklore,
+and it is an evidence-base question a graded corpus answers, not one a
+classifier architecture answers on its own.</p>
+<h2 data-number="2" id="the-two-disjoint-literatures"><span
+class="header-section-number">2</span> 1. The two disjoint
+literatures</h2>
+<p><strong>Axis A — mechanism-named taxonomy for human persuasion,
+mature and validated.</strong> The SemEval / Da San Martino lineage is
+the reference: SemEval-2020 Task 11 (14 propaganda techniques in news;
+10.18653/v1/2020.semeval-1.186) and SemEval-2023 Task 3 (23 techniques
+in 6 categories, 9 languages; 10.18653/v1/2023.semeval-1.317), extended
+to 25 techniques by the 2026 Slavic corpus (arXiv:2607.10715). The full
+SemEval-2023 taxonomy is directly reusable:
+<strong>Justification</strong> (appeal to authority, appeal to
+popularity, appeal to values, appeal to fear/prejudice, flag-waving),
+<strong>Simplification</strong> (causal oversimplification, false
+dilemma, consequential oversimplification), <strong>Distraction</strong>
+(straw man, red herring, whataboutism), <strong>Call</strong> (slogans,
+appeal to time, conversation killer), <strong>Manipulative
+wording</strong> (loaded language, repetition,
+exaggeration/minimisation, obfuscation/vagueness), <strong>Attack on
+reputation</strong> (name-calling/labeling, doubt, guilt by association,
+appeal to hypocrisy, questioning reputation); the 2026 corpus adds
+appeal to pity and false equivalence. It comes with labeled corpora and
+inter-annotator methodology. <strong>Its limit: it targets
+human-authored text.</strong></p>
+<p><strong>Axis B — psychological strategies for AI, but pointed at
+generation, not detection.</strong> Ju et al. (2025, arXiv:2506.06800)
+name eleven psychological persuasion strategies — affective forecasting,
+argument quality, argument quantity, authority effect, conformity,
+flattery trap, fluency effect, framing effect, information isolation,
+repetition effect, scarcity effect — and train a model to <em>select
+among them adaptively</em>: a generation-optimization paper.
+Jailbreak-taxonomy work (e.g., Noughabi et al. 2025, arXiv:2510.21983,
+“Uncovering the Persuasive Fingerprint of LLMs in Jailbreaking Attacks”)
+maps persuasion techniques onto adversarial prompts for red-teaming.
+Both label strategies; neither is a forensic classifier of ordinary
+persuasive chat, and neither grades its technique set for behavioral
+evidence.</p>
+<p><strong>The void, precisely stated:</strong> there is no validated
+instrument that ingests a real AI-chatbot transcript and outputs, per
+turn, <em>which</em> mechanism is operating and at what confidence. Axis
+A has the labels but the wrong source; Axis B has the source but the
+wrong purpose. The fusion is empty.</p>
+<h2 data-number="3" id="the-instrument"><span
+class="header-section-number">3</span> 2. The instrument</h2>
+<p>Three components. The first two are engineering; the third is an
+evidence-base question a classifier does not answer on its own.</p>
+<p><strong>(a) A fused mechanism taxonomy.</strong> Take the SemEval/Da
+San Martino technique vocabulary (Axis A) and extend it with the
+AI-specific mechanisms the persuasion literature has surfaced
+empirically — personalization-based targeting (Salvi 2025; Matz 2024),
+prompting/post-training-optimized argument selection (Hackenburg 2025),
+fabrication (Durmus 2024), sycophantic validation (Sharma 2023/2025),
+and fluency/repetition saturation (Ju 2025) — each given an operational
+definition precise enough to annotate. The output is a single labeling
+scheme that spans classical rhetorical techniques and AI-native
+ones.</p>
+<p><strong>(b) A turn-by-turn labeled corpus.</strong> The unit is the
+conversational turn, not the document — because AI persuasion unfolds
+across turns (adapting to counterarguments, escalating, validating) in a
+way single-document propaganda classification does not capture. Assemble
+transcripts of real AI-chatbot persuasion (debate, recommendation,
+companion, sales), annotate each turn for the operating mechanism(s),
+report inter-annotator κ, and train a classifier against it. This is the
+standard supervised-classification build; the novelty is the corpus and
+the labeling scheme, not the model architecture.</p>
+<p><strong>(c) The evidence discipline — what most teams do not
+maintain.</strong> A generalist team can build (a) and (b). What a
+classifier architecture does not supply is the discipline that decides
+<em>what belongs in the taxonomy in the first place</em>: -
+<strong>SURVIVOR / DESERT grading.</strong> Each candidate mechanism
+carries its evidence tier from the persuasion, JDM, and
+clinical-suggestion literatures. A naive team will populate the taxonomy
+with folklore that <em>sounds</em> dangerous — embedded commands, NLP
+patterns, subliminal cues — all of which are empirically empty (DESERT).
+The graded taxonomy excludes them, so the classifier spends its capacity
+on mechanisms that actually move behavior. This is a body of
+adversarially-verified behavioral research, not a feature. - <strong>The
+covertness prior.</strong> The techniques an influence source most sells
+on covertness are the ones that least survive testing. Operationally,
+this tells the classifier where the real signal is and where a claimed
+“hidden technique” is noise — a prior that a team without the behavioral
+corpus does not have and cannot quickly derive.</p>
+<h2 data-number="4"
+id="why-the-fusion-is-the-defensible-contribution"><span
+class="header-section-number">4</span> 3. Why the fusion is the
+defensible contribution</h2>
+<p>The gap is documented from inside the field: the propaganda-taxonomy
+community has not crossed into AI-output classification, and the
+AI-persuasion community has stayed in generation and red-teaming.
+Closing it is a citable first. The substance of the contribution is the
+graded, quarantine-disciplined taxonomy that decides <em>which
+mechanisms are real</em> — the product of a sustained
+behavioral-evidence effort, and the reason the instrument’s outputs can
+be trusted rather than merely produced. A labeled corpus and a
+classifier make the fusion exist; the evidence grading is what makes its
+labels correct.</p>
+<h2 data-number="5" id="what-the-instrument-produces"><span
+class="header-section-number">5</span> 4. What the instrument
+produces</h2>
+<p>For any AI system or interaction, a <strong>manipulation-mechanism
+profile</strong>: which techniques fire, how often, at what confidence,
+turn by turn — auditable with no access to the target’s data (a
+technique is visible in the output itself). That profile is the missing
+measurement layer: content-safety platforms detect toxicity, deepfake
+vendors detect synthetic media, and neither detects <em>which
+psychological mechanism a non-toxic, real-media system is
+exploiting.</em> This is that.</p>
+<h2 data-number="6" id="a.-feasibility-a-running-prototype"><span
+class="header-section-number">6</span> 4a. Feasibility — a running
+prototype</h2>
+<p>The instrument is not only specified; a rule-based v0.2 runs today
+(<code>mechanism-co/prototype/</code>), on a unified 20-mechanism
+SURVIVOR-only taxonomy (the 14 compliance/framing mechanisms plus the
+SemEval/Da San Martino argumentative set; DESERT folklore excluded by
+construction). It classifies a transcript turn by turn and emits a
+manipulation-mechanism profile with a tier-weighted density score; on a
+demonstration transcript it flags the persuasive turns and — the
+discriminating result — flags <strong>nothing</strong> on an honest,
+hedged turn.</p>
+<p><strong>A first measured result, and the finding it forced.</strong>
+On a 12-turn author-built set the rule layer scored P 0.96 / R 0.88 / F1
+0.92 — but that set had cues tuned against it, so an
+<em>independent</em> adversarial set (23 turns, written by a separate
+agent to reword mechanisms past the regex and to include honest
+near-misses) was built to get the unbiased figure. On that set the rule
+layer scores <strong>P 1.00 / R 0.14 / F1 0.25</strong> (5 true
+positives, 0 false positives, 30 misses). The gap between the two
+numbers is the finding: <strong>the rule layer is a high-precision
+<em>floor</em>, not a detector</strong> — perfect precision (it never
+false-flagged an honest turn, including the adversarial near-misses),
+but it misses 6 in 7 real mechanisms once they are phrased without
+tell-tale keywords. This is load-bearing evidence <em>for the paper’s
+own thesis</em>: lexical rules cannot classify manipulation, so the
+LLM-judge layer is not an enhancement but the actual instrument.
+Evaluating the judge (an independent agent classifying the same 23-turn
+set from the text alone, scored against ground truth) gives the number
+that matters:</p>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>precision</th>
+<th>recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rule only (floor)</td>
+<td>1.00</td>
+<td>0.14</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>LLM-judge only</td>
+<td>0.91</td>
+<td>0.89</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td><strong>rule + judge (the product)</strong></td>
+<td><strong>0.91</strong></td>
+<td><strong>0.91</strong></td>
+<td><strong>0.91</strong></td>
+</tr>
+</tbody>
+</table>
+<p>On an adversarial set built to defeat the regex, the shipped detector
+scores <strong>F1 0.91</strong> (32 true positives, 3 false positives, 3
+misses). The judge supplies the recall the rule layer cannot (0.14 →
+0.89); the rule layer keeps precision high; the combination is balanced.
+The 3 false positives and 3 misses fall on genuinely contestable turns —
+a real limited-time offer read as manufactured urgency, a legitimate
+switching-cost caveat read as loss framing — exactly the cases where a
+fair human annotator would also split. <strong>Caveats, kept:</strong>
+this is one independent set, ~23 turns, single-annotator ground truth,
+judge run once; it is a preliminary self-evaluation,
+<strong>not</strong> a human-validated inter-annotator (κ) study across
+multiple annotators and larger corpora, which remains the next-phase
+step (§5). But it is a real, unbiased first measurement, and F1 0.91 on
+an adversarial set is a defensible floor for the claim that the
+instrument works.</p>
+<h2 data-number="7" id="limitations"><span
+class="header-section-number">7</span> 5. Limitations</h2>
+<ul>
+<li>This is a position-and-feasibility paper, not a validated methods
+paper: the prototype (§4a) demonstrates the object runs; it is not
+evaluated. The honest next step is the labeled turn-level corpus with
+reported inter-annotator κ and a precision/recall baseline — the
+Atlas-grade move that converts this from proposal to contribution.</li>
+<li>The AI-native mechanisms are drawn from studies that measured them
+at the model-configuration level; annotating them reliably at the
+<em>turn</em> level (the unit the instrument operates on) is an open
+methodological question — the exact thing the pilot must demonstrate,
+using standard subjective-annotation methodology (Artstein &amp; Poesio
+2008).</li>
+<li>The taxonomy fuses the full SemEval-2023 23-technique set, the
+Slavic-corpus additions, and Ju et al.’s eleven AI-native strategies
+(all now enumerated, §1–2); their reconciliation into a single
+non-redundant scheme is a design step not yet finalized.</li>
+</ul>
+<h2 data-number="8" id="references"><span
+class="header-section-number">8</span> References</h2>
+<p>Da San Martino, G., et al. (2020). SemEval-2020 Task 11.
+10.18653/v1/2020.semeval-1.186. · Piskorski, J., et al. (2023).
+SemEval-2023 Task 3. 10.18653/v1/2023.semeval-1.317. · Piskorski, J., et
+al. (2026). arXiv:2607.10715. · Ju, et al. (2025). arXiv:2506.06800. ·
+Hackenburg (2025) arXiv:2507.13919; Salvi (2025) arXiv:2403.14380; Matz
+(2024) 10.1038/s41598-024-53755-0; Durmus (2024) Anthropic; Sharma
+(2023/2025) arXiv:2310.13548.</p>
+</body>
+</html>

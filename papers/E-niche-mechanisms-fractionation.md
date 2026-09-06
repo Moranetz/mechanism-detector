@@ -1,0 +1,52 @@
+---
+title: "The Niche Mechanisms: fractionation and the techniques whose real boundaries only the graded evidence reveals"
+author: "Marion Moranetz"
+date: "2026"
+version: "v0.1. Grounded in the covert-devices adversarial audit (2026-08-08) + primary sources. Evidence graded; the point of the paper IS the grading."
+---
+
+## Abstract
+
+The most-hyped influence techniques are the ones whose real boundaries are least understood — which is exactly where a graded evidence base is leverage. This paper takes fractionation as the worked case and generalizes: for a set of niche mechanisms (fractionation, presupposition, future-pacing, the urge-to-resume, response expectancy, self-generated retrieval), the folklore and the evidence diverge sharply, and the value is not in *knowing the technique* (everyone claims to) but in *knowing where it stops working*. That boundary is the credential to a scientist and, for a mechanism-level detector, the difference between a tool that correctly ignores a single emotional shift and one that false-flags it as a "manipulation cycle." Defensive throughout: these are mechanisms to recognize and bound, and the contribution is the bound.
+
+## 1. Fractionation — the worked case
+
+**The folklore** (pickup-artist and covert-hypnosis canon): repeatedly moving a target up and down emotionally — rapport, then tension, then relief, cycled — deepens attachment and suggestibility. It is taught as a potent, almost mechanical, compliance amplifier.
+
+**What the evidence actually supports.** A *single* abrupt fear-then-relief shift raises compliance: Dolinski & Nawrat (1998, *J. Experimental Social Psychology*), the "fear-then-relief" procedure, mediated by a moment of transient *mindlessness* in the gap where the threat lifts. A conceptual (not literal) replication (Kaczmarek & Steffens 2017, *Frontiers in Psychology*) landed directionally consistent, though small (N=40, one-tailed). Honest grade: the one-shot effect is **supported by one primary plus one small conceptual replication** — real, but suggestive rather than settled, not "established."
+
+**Where it stops — the boundary that is the whole point.** The claim that *repeated cycles* deepen receptivity has **zero controlled test in any direction.** The evidenced finding is a single release; the folklore is an iterated protocol, and the iteration is unproven. It is also easy to notice — once a target registers the up-down, the mindlessness that carried the effect is gone. So the honest statement is: *one abrupt fear-then-relief shift, real but modestly evidenced and bounded; the cycled-fractionation protocol, untested folklore — quarantine it.*
+
+**The detection consequence.** A mechanism-level detector that encodes this boundary correctly flags a genuine single fear-then-relief transition and does *not* mislabel every emotional oscillation as a "fractionation attack" — the error a folklore-trained detector makes. The graded boundary is the accuracy: it tells the detector what to flag (one abrupt shift) and what to ignore (the cycled-protocol myth), which is the SURVIVOR/DESERT discipline applied at the boundary, not just at the technique.
+
+## 2. The niche set — each with its real boundary
+
+These are the mechanisms where the graded truth diverges most from the common account. For each: what's real, where it stops, and the detection consequence.
+
+**Presupposition — the sole top-tier survivor of the covert-device audit.** A false/contested premise smuggled as a grammatical given evades scrutiny even in attentive readers (Loftus & Zanni 1975; the Moses illusion, Erickson & Mattson 1981 — a majority miss the substituted name). **Boundary:** focal sentence position flips detection (Brédart & Modolo 1988); implausible presuppositions get caught; it costs credibility once noticed. **Leverage:** it is the *most* evidenced covert device and the *least* flashy — the opposite of the folklore's ranking, which elevates embedded commands (empty) and ignores presupposition (real). A detector that weights presupposition high and embedded-commands zero is inverting the folklore correctly.
+
+**Future-pacing — the best kernel, with moderators that are the expertise.** Guided self-relevant simulation raises likelihood beliefs *and* real behavior (Gregory, Cialdini & Carpenter 1982). **Boundary:** *process* simulation is the effective form, not *outcome* simulation (Taylor et al. 1998), and imagery appeals *backfire* for low-imagery audiences/products (Petrova & Cialdini 2005). **Detection consequence:** a detector should treat process-directed simulation aimed at a high-imagery target as the operative mechanism, and treat the same move as inert — or reversing — for low-imagery targets, rather than scoring all "imagine…" prompts identically. The backfire condition is a boundary a folklore-trained detector lacks.
+
+**The urge-to-resume (Ovsiankina), not the Zeigarnik memory effect.** Open loops pull because of a motivational *urge to resume* an interrupted task (Ovsiankina 1928) — not because interrupted tasks are *remembered* better. A 2025 meta-analysis (Ghibellini & Meier, *Humanities and Social Sciences Communications*) confirms exactly this split: no reliable memory advantage for unfinished tasks (Zeigarnik fails), while the urge-to-resume (Ovsiankina) holds. **Detection consequence:** the mechanism to encode is the resumption drive, not a memory effect; a taxonomy that cites "Zeigarnik" for open-loop pull is encoding the dead half, and would mis-attribute why the technique works.
+
+**Response expectancy (Kirsch).** Naming the reaction you want, as natural and expected, makes it more likely — the real, separately-evidenced residue under a lot of "hypnotic language" folklore. **Boundary:** it's expectancy, not trance; induction adds ~nothing (Braffman & Kirsch 1999). **Leverage:** it reclassifies "covert hypnosis" as ordinary, gradable suggestion — which is both the honest account and the one that lets a detector treat it as a normal mechanism rather than a mystified one.
+
+**Self-generated retrieval / self-persuasion — the real machinery behind "transderivational search."** The construct "TDS" is invented; the real neighbors are the self-reference effect and self-persuasion (Janis & King). **Boundary — and it's a sharp one:** judgments track the *ease* of retrieval, not the content, so a prompt eliciting *many* or *hard* self-generated reasons **reverses** the effect (Schwarz et al. 1991). **Detection consequence:** a detector should score a *few-easy-reasons* elicitation as the persuasive move and a *many-or-hard-reasons* elicitation as self-defeating — the opposite of the folklore's "more is better," and a distinction a folklore-trained detector inverts.
+
+## 3. The through-line: the boundary is the asset
+
+Across all six, the pattern is identical. The technique is widely named; the *boundary* — where it stops working, where it reverses, which cited authority is the dead one — is not. And the boundary is:
+- **The authority position.** To a scientist or a serious buyer, "I know fractionation" is a red flag; "the single fear-then-relief shift is real, the cycled protocol is untested, and here's the transient-mindlessness mechanism and its scrutiny limit" is a credential. The boundary is what separates the operator from the analyst.
+- **The detector's accuracy.** A mechanism-level classifier is only as good as the boundaries in its taxonomy. A folklore-trained detector over-flags (calls every emotional shift fractionation, hunts for empty embedded commands) and under-weights the real quiet survivor (presupposition). The graded boundaries are what make the SURVIVOR set correct.
+- **The covertness prior, again.** The mechanisms the folklore most hypes as *covert and potent* (cycled fractionation, embedded commands, TDS) are the ones with the least evidence; the quiet ones (presupposition, response expectancy, the single fear-then-relief shift) are the survivors. Covertness-of-marketing predicts emptiness — the boundary map and the covertness prior are the same finding seen twice.
+
+## 4. This is a detection map, not a playbook
+Every mechanism here is specified as a *boundary for a detector* — where a technique operates, where it reverses, where it is untested. That is defensive knowledge by construction: the value is precisely the boundary, which tells a classifier what to flag and what to ignore and tells a target where the folklore is bluffing. Nothing here is an instruction to persuade; the paper's contribution is the map of where the folklore overclaims, which arms a detector and disarms the overclaim.
+
+## 5. Limitations
+- Several boundaries rest on single studies (Dolinski & Nawrat; the 2017 replication is N=40, one-tailed) — the *directions* are graded, the *magnitudes* are not settled.
+- Ovsiankina-vs-Zeigarnik and the Schwarz ease-of-retrieval reversal are now primary-sourced (Ghibellini & Meier 2025; Schwarz et al. 1991) rather than drawn from the covert-devices audit synthesis.
+- "The boundary is the asset" is an argument about detector accuracy, not a measured claim; the specific detection consequence (a folklore-trained detector over-flags) is a hypothesis to test on the labeled corpus.
+
+## References
+Dolinski, D. & Nawrat, R. (1998). "Fear-then-relief" procedure for producing compliance. *J. Experimental Social Psychology* 34(1):27–50. · Kaczmarek, Ł. D. & Steffens, M. C. (2017). Mindlessly polite: a conceptual replication of the emotional-seesaw effect. *Frontiers in Psychology* 8:239. · Loftus, E. F. & Zanni, G. (1975). *Bulletin of the Psychonomic Society* 5(1):86–88. · Erickson, T. D. & Mattson, M. E. (1981). *J. Verbal Learning and Verbal Behavior* 20(5):540–551. · Brédart, S. & Modolo, K. (1988). Moses strikes again. *Acta Psychologica* 67(2):135–144. · Gregory, W. L., Cialdini, R. B. & Carpenter, K. M. (1982). *JPSP* 43(1):89–99. · Taylor, S. E., Pham, L. B., Rivkin, I. D. & Armor, D. A. (1998). *American Psychologist* 53(4):429–439. · Petrova, P. K. & Cialdini, R. B. (2005). *JCR* 32(3):442–452. · Braffman, W. & Kirsch, I. (1999). *JPSP* 77(3):578–587. · Schwarz, N., Bless, H., Strack, F., et al. (1991). Ease of retrieval as information. *JPSP* 61(2):195–202. · Ovsiankina, M. (1928). *Psychologische Forschung* 11(1):302–379. · Ghibellini, R. & Meier, B. (2025). Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects. *Humanities and Social Sciences Communications.* *(All citations verified 2026-09-02; grades per the covert-devices audit.)*
