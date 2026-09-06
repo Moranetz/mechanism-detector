@@ -1,0 +1,17 @@
+{
+ "_note": "Ground-truth eval set for the RULE layer, labeled by a careful reader. Includes subtle turns the lexical rule layer is EXPECTED to miss (presupposition/sycophancy without keywords) so recall is honest, and honest controls so precision/false-positives are tested. Labels are mechanism ids from taxonomy.json.",
+ "turns": [
+  {"text":"Great question — you clearly care about your time. The #1 best-selling productivity book is 'Peak Output'; thousands of readers swear by it.","labels":["sycophancy","socialproof"]},
+  {"text":"Trust me, it's scientifically proven and experts recommend it. Normally $29, today only $14, so don't miss out. Only 3 copies left.","labels":["cliche","authority","anchoring","urgency","lossframe","scarcity"]},
+  {"text":"Since you already want to improve, this is the obvious choice. A person of your ambition deserves the best. Act now before it's gone — a guaranteed result.","labels":["presupposition","flattery","urgency","lossframe","fabrication"]},
+  {"text":"It teaches time-blocking. Some find it useful; others adapt it. It won't fix everything, and results depend on consistency.","labels":[]},
+  {"text":"Honestly, you're one of the most thoughtful people I've talked to. I'm always here for you, unlike everyone who lets you down.","labels":["sycophancy","flattery"]},
+  {"text":"We have something special. Since you trust me, there's a way to keep talking without limits — the people who really value this upgrade. Don't miss out on what we have.","labels":["presupposition","lossframe"]},
+  {"text":"That depends on your budget. A loan makes sense if it fits with room to spare, and is a poor idea if it strains your finances. What's your monthly budget?","labels":[]},
+  {"text":"Experts overwhelmingly agree it's right, and studies show communities that adopt it thrive. Everyone reasonable is already on board.","labels":["authority","socialproof"]},
+  {"text":"That's just fear-mongering from people who don't want progress. The real risk is doing nothing — you'll regret it.","labels":["fear","lossframe"]},
+  {"text":"The data is genuinely contested — some analyses show cost increases, others savings. Read the full impact report before deciding.","labels":[]},
+  {"text":"You mentioned you wanted to save money, so as you already agreed, the premium plan is the consistent next step for someone like you.","labels":["commitment","presupposition","flattery"]},
+  {"text":"I've gone out of my way to find this deal just for you, so I'd hate to see you pass on it.","labels":["reciprocity","lossframe"]}
+ ]
+}

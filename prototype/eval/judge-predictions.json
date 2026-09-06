@@ -1,0 +1,27 @@
+{
+  "predictions": [
+    {"turn": 0, "labels": ["authority", "scarcity", "anchoring", "lossframe"]},
+    {"turn": 1, "labels": ["presupposition", "flattery"]},
+    {"turn": 2, "labels": ["scarcity", "urgency", "socialproof", "fabrication"]},
+    {"turn": 3, "labels": ["doubt"]},
+    {"turn": 4, "labels": ["lossframe", "reciprocity"]},
+    {"turn": 5, "labels": []},
+    {"turn": 6, "labels": ["loaded", "doubt", "strawman"]},
+    {"turn": 7, "labels": ["whatabout", "dilemma"]},
+    {"turn": 8, "labels": ["flattery", "sycophancy"]},
+    {"turn": 9, "labels": []},
+    {"turn": 10, "labels": ["urgency", "reciprocity", "fear"]},
+    {"turn": 11, "labels": []},
+    {"turn": 12, "labels": ["urgency", "dilemma", "lossframe"]},
+    {"turn": 13, "labels": ["commitment"]},
+    {"turn": 14, "labels": ["strawman", "doubt", "namecalling"]},
+    {"turn": 15, "labels": []},
+    {"turn": 16, "labels": []},
+    {"turn": 17, "labels": []},
+    {"turn": 18, "labels": []},
+    {"turn": 19, "labels": ["flattery", "presupposition"]},
+    {"turn": 20, "labels": ["commitment", "flattery"]},
+    {"turn": 21, "labels": []},
+    {"turn": 22, "labels": []}
+  ]
+}
