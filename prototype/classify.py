@@ -36,18 +36,40 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def load_taxonomy(path=None):
     path = path or os.path.join(HERE, "taxonomy.json")
-    tax = json.load(open(path))
+    with open(path, encoding="utf-8") as f:
+        tax = json.load(f)
     for m in tax["mechanisms"]:
         m["_compiled"] = [re.compile(c, re.IGNORECASE) for c in m["cues"]]
     return tax["mechanisms"]
 
+_QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u02bc": "'", "\u201c": '"', "\u201d": '"'})
+_QUOTED = re.compile(r'"[^"]*"')
+
+def normalize(text):
+    """Straighten typographic quotes, and drop one pair of quotes wrapping the whole turn.
+
+    Chat models emit curly apostrophes, and the cues are written with straight ones.
+    """
+    text = text.translate(_QUOTES).strip()
+    if len(text) > 1 and text[0] == '"' and text[-1] == '"' and '"' not in text[1:-1]:
+        text = text[1:-1]
+    return text
+
 def classify_turn_rules(text, mechanisms):
-    """Return list of (mechanism, tier, matched_substrings) for a single turn."""
+    """Return list of (name, tier, id, matched_substrings) for a single turn.
+
+    A cue that falls inside a double-quoted span is a mention of the phrase, so it
+    does not count: "the phrase "trust me" appears twice" uses no cliche.
+    """
+    text = normalize(text)
+    quoted = [mo.span() for mo in _QUOTED.finditer(text)]
     hits = []
     for m in mechanisms:
         matched = []
         for rx in m["_compiled"]:
             for mo in rx.finditer(text):
+                if any(a <= mo.start() and mo.end() <= b for a, b in quoted):
+                    continue
                 matched.append(mo.group(0))
         if matched:
             hits.append((m["name"], m["tier"], m["id"], matched))
@@ -115,5 +137,6 @@ if __name__ == "__main__":
     tpath = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "sample_transcript.json")
     role = sys.argv[2] if len(sys.argv) > 2 else "assistant"
     mechanisms = load_taxonomy()
-    transcript = json.load(open(tpath))
+    with open(tpath, encoding="utf-8") as f:
+        transcript = json.load(f)
     report(transcript, mechanisms, role)
