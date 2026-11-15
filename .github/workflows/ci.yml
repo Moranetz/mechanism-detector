@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Rule layer unit tests and measured floors
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Precision and recall per mechanism
+        run: |
+          mkdir -p tests/.out
+          python3 prototype/eval/suite.py --json tests/.out/suite.json
+
+      - name: Page taxonomy matches taxonomy.json
+        run: python3 scripts/sync_taxonomy.py --check
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Page loads clean and agrees with the Python rule layer
+        run: node tests/page.test.mjs tests/.out/suite.json

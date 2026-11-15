@@ -1,0 +1,11 @@
+{
+  "name": "mechanism-detector",
+  "private": true,
+  "description": "Test tooling for the mechanism detector page. The page itself has no build step.",
+  "scripts": {
+    "test:page": "node tests/page.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}
