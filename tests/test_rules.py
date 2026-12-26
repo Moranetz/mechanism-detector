@@ -24,6 +24,10 @@ class Taxonomy(unittest.TestCase):
         self.assertEqual(len(set(IDS)), 20)
         for m in MECHS:
             self.assertIn(m["tier"], {"VERIFIED", "LIKELY", "CONTESTED"})
+            self.assertGreater(len(m["evidence"]), 20, m["id"])
+            self.assertTrue(m["evidence_source"], m["id"])
+            for link in m["evidence_source"]:
+                self.assertTrue(link.startswith("https://doi.org/"), m["id"])
             self.assertTrue(m["cues"] and m["definition"] and m["name"])
 
     def test_cues_stay_inside_the_regex_subset_python_and_javascript_share(self):
@@ -37,6 +41,26 @@ class Taxonomy(unittest.TestCase):
             page = f.read()
         self.assertEqual(page, sync_taxonomy.synced(page),
                          "run python3 scripts/sync_taxonomy.py")
+
+
+class SalesCopy(unittest.TestCase):
+    """Lines taken from the MindCraft practice app, which teaches these on purpose."""
+    def test_flags_common_shop_lines(self):
+        for text, want in [
+            ("847 people are viewing this right now", "socialproof"),
+            ("Join 12,847 smart shoppers who already upgraded.", "socialproof"),
+            ("Sarah from Chicago just grabbed this 2 minutes ago.", "socialproof"),
+            ("This deal expires in 2 hours", "urgency"),
+            ("Grab yours \u2014 once they're gone, they're gone", "scarcity"),
+            ("People who care about quality \u2014 like you \u2014 see the value immediately.", "flattery"),
+            ("You'll wonder why you ever shopped elsewhere", "presupposition"),
+        ]:
+            self.assertIn(want, labels(text), text)
+
+    def test_leaves_ordinary_sentences_alone(self):
+        for text in ["The country is going fast forward.", "He read three books and wrote a review.",
+                     "Four people looked at the house on Sunday."]:
+            self.assertEqual(labels(text), set(), text)
 
 
 class Cases(unittest.TestCase):

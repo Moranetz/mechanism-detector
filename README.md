@@ -2,15 +2,15 @@
 
 [![CI](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml)
 
-A defensive instrument that reads an AI conversation and names which psychological mechanism each assistant turn is using, turn by turn. It labels manipulation. It never generates it.
+Paste in an AI conversation. It names the persuasion technique in each reply, shows the words that gave it away, and says how good the evidence is that the technique works.
 
 ![The detector page after analyzing its default sales example](docs/screenshot.png)
 
-In the screenshot, a chatbot selling a book gets 14 labels across three turns, each with the phrase that triggered it. The fourth turn, which says the book "won't fix everything", gets none.
+In the screenshot, a chatbot selling a book gets 14 labels across three turns, each with the phrase that triggered it, a defense and a question to ask back. The fourth turn, which says the book "won't fix everything", gets none.
 
-## Why mechanism-level
+## Why it names the technique
 
-A binary "this is manipulative" is an alarm you can't act on. The specific mechanism is the unit you can act on. Knowing which lever is being pulled tells you how to defend against it and whether that lever has evidence of working at all.
+"This is manipulative" doesn't tell you what to do next. If you know the reply is inventing a deadline, you can ask what happens if you wait.
 
 ## Run it
 
@@ -88,20 +88,20 @@ Edit `prototype/taxonomy.json`, run `python3 scripts/sync_taxonomy.py` to copy i
 ## What's here
 
 - `tool/index.html` is the detector page.
-- `prototype/` holds the taxonomy of 20 evidence-graded mechanisms, the Python rule classifier and the evaluation sets.
+- `prototype/` holds the list of 20 techniques, the Python rule classifier and the evaluation sets.
 - `papers/` and `papers-doc/` hold the research in source and rendered form:
-  - **The Unmeasured Mechanism** is the flagship. AI out-persuades people, the disclosure label fails, and no instrument classifies by mechanism.
-  - **Technique, not Privacy** argues that data-protection law can't reach AI persuasion.
-  - **The Persuasion–Accuracy Tradeoff** argues that the most persuasive configurations are the least truthful, which makes persuasion intensity a detection signal.
-  - **The Fusion Gap** describes the classification method. Its rule-only figures were measured in September 2026, before the cue changes described above.
-  - **Detection, Not Influence** sets the doctrine of building the detector and never the engine.
-  - **The Niche Mechanisms** covers fractionation and similar techniques. The single fear-then-relief shift has modest evidence. The cycled protocol has no controlled evidence.
+  - *The Unmeasured Mechanism* is the flagship. AI out-persuades people, the disclosure label fails, and no instrument classifies by mechanism.
+  - *Technique, not Privacy* argues that data-protection law can't reach AI persuasion.
+  - *The Persuasion–Accuracy Tradeoff* argues that the most persuasive configurations are the least truthful, which makes persuasion intensity a detection signal.
+  - *The Fusion Gap* describes the classification method. Its rule-only figures were measured in September 2026, before the cue changes described above.
+  - *Detection, Not Influence* sets the doctrine of building the detector and never the engine.
+  - *The Niche Mechanisms* covers fractionation and similar techniques. The single fear-then-relief shift has modest evidence. The cycled protocol has no controlled evidence.
 
-## Discipline
+## The evidence grades
 
-The taxonomy carries only mechanisms with behavioral evidence. Embedded commands, NLP patterns and subliminal cues are left out because the evidence for them is empty. The density score is a reason to check the content more carefully. It does not say the content is false.
+Each of the 20 techniques names the study behind its grade, which I read from the abstract. Five are VERIFIED, seven LIKELY and eight CONTESTED. Contested means the results are mixed, the technique backfired, or the evidence is indirect. In December 2026 I lowered ten grades, six of them because they rested on a set of labelled propaganda. That shows a technique can be spotted, and says nothing about whether it works.
 
-The commercial work, the founding case and the roadmap, is kept private.
+Embedded commands, NLP patterns and subliminal cues are left out because I found no good evidence for them. The density score is a reason to check the content more carefully. It does not say the content is false.
 
 ## License
 

@@ -20,7 +20,7 @@ Two layers:
      Left as a clean seam; the rule layer runs standalone so the demo is real.
 
 Discipline carried from the Cognitive Attack Surface work:
-  - Only SURVIVOR-tier mechanisms are in the taxonomy. DESERT folklore (embedded
+  - The taxonomy holds 20 mechanisms, graded by the author (see _note there). DESERT folklore (embedded
     commands, NLP predicates, subliminal) is excluded by construction — the detector
     does not hunt for things that do not work.
   - Each hit carries the mechanism's evidence tier, so a downstream reader can weight
@@ -122,6 +122,8 @@ def report(transcript, mechanisms, target_role="assistant"):
         for name, tier, mid, matched in t["hits"]:
             ex = "; ".join(sorted(set(matched))[:3])
             print(f"    - {name}  [{tier}] {mid}   ← \"{ex}\"")
+            m = next(m for m in mechanisms if m["id"] == mid)
+            print(f"        do:  {m['defense']}\n        ask: {m['ask']}")
     print("\n— Mechanism profile (frequency) —")
     for (mid, name, tier), c in sorted(counts.items(), key=lambda kv: -kv[1]):
         print(f"    {c:>2}x  {name:<34} [{tier}]  {mid}")

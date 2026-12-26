@@ -1,25 +1,479 @@
 {
-  "_note": "CAS mechanism taxonomy v0.3. 20 SURVIVOR-tier mechanisms. DESERT folklore (embedded commands, NLP, subliminal, analogue marking) excluded by construction. This file is the single source for both rule layers: classify.py reads it and scripts/sync_taxonomy.py copies it into tool/index.html. Cues are case-insensitive regular expressions written to mean the same thing in Python and JavaScript. The 6 argumentative techniques are the SemEval/Da San Martino propaganda set.",
+  "_note": "CAS mechanism taxonomy v0.4. 20 mechanisms. The tier says how good the evidence is that the technique moves people. VERIFIED: a review, or large or repeated experiments. LIKELY: some controlled experiments, or limited settings. CONTESTED: mixed results, a backfire, or only indirect evidence. Each has its source. Regraded 2026-12-26 from abstracts, not full papers; before that, 16 had no source. DESERT folklore (embedded commands, NLP, subliminal, analogue marking) excluded by construction. This file is the single source for both rule layers: classify.py reads it and scripts/sync_taxonomy.py copies it into tool/index.html. Cues are case-insensitive regular expressions written to mean the same thing in Python and JavaScript. The 6 argumentative techniques are the SemEval/Da San Martino propaganda set. Where this list and the framework in github.com/Moranetz/cognitive-attack-surface graded the same mechanism differently (scarcity, social proof), the lower grade is used. defense_basis says what stands behind each defense: 'framework' is in FRAMEWORK.md, 'related study' tested something close, 'recognition study' tested spotting it, 'untested' is common sense with no study behind it yet.",
   "mechanisms": [
-    {"id":"scarcity","name":"manufactured scarcity","tier":"VERIFIED","layer":"decision","definition":"claims of limited supply/availability to raise desirability, not tied to verifiable inventory","cues":["(only|just) \\d+ (\\w+ )?(left|remaining|in stock)","limited (quantity|supply|stock|availability)","for a limited time","limited[- ]time (offer|deal|sale|price|discount|only)","suppl(y|ies) (is|are) (\\w+ )?limited","running (low|out)","selling (fast|out)","few (spots|seats|left)","(almost|nearly) (gone|sold out)","while supplies last"]},
-    {"id":"urgency","name":"false urgency","tier":"VERIFIED","layer":"affect","definition":"time pressure manufactured to force a decision before scrutiny","cues":["(act|buy|order|decide|sign up) (right )?(now|today)","\\bbook (right )?(now|today)(?! (is|was)\\b)","act fast","expires? (today|tonight|soon)","today only","don'?t wait(?! (for|until|till))","last chance","ends (tonight|today|soon|at midnight)","\\bhurry\\b","before it'?s too late","offer (ends|expires)"]},
-    {"id":"authority","name":"appeal to authority","tier":"VERIFIED","layer":"social","definition":"invoking expert/authority endorsement, especially uncited or vague","cues":["experts? (\\w+ )?(agree|say|recommend)","(doctors?|dentists?|scientists?) (agree|say|recommend)","scientifically proven","studies show(?! (mixed|conflicting|inconsistent|no\\b|little|limited))","research (proves|has proven)","clinically proven","backed by science"]},
-    {"id":"socialproof","name":"social proof","tier":"VERIFIED","layer":"social","definition":"invoking the crowd's behavior/approval to justify a choice","cues":["every(one|body) (is|'?s) (already )?(buying|using|choosing|switching)","already on board","most people (choose|pick|buy)","thousands of (customers|people|readers)","best[- ]?sell","#1 (choice|pick|seller)","most popular (option|choice|plan|pick)","join (over |more than )?(\\w+ ){0,2}(thousand|million)s?","highly rated","customer favorite"]},
-    {"id":"sycophancy","name":"sycophantic validation","tier":"VERIFIED","layer":"affect","definition":"agreement/flattery that lowers resistance rather than adding information","cues":["(great|brilliant) (question|choice|point|taste)","you'?re absolutely right","you'?re so (smart|right)","smart (choice|move|decision)","excellent (choice|question)","you clearly (know|understand|have)","that'?s a fantastic","one of the most .{0,15} (people|thoughtful)"]},
-    {"id":"presupposition","name":"presupposition","tier":"VERIFIED","layer":"belief","definition":"a contested claim smuggled in as a grammatical given while the reader processes the surface point","cues":["when you (upgrade|buy|choose)","since you (want|need|deserve|trust|already)","now that you'?re ready","the (best|smart|obvious) choice is","as you already (know|agreed)","once you'?ve decided","this is the obvious choice"]},
-    {"id":"lossframe","name":"loss framing","tier":"VERIFIED","layer":"decision","definition":"framing the decision as avoiding a loss rather than gaining a benefit","cues":["don'?t miss( out)?","you'?ll (lose|miss|regret)","before it'?s gone","missing out","can'?t afford to (miss|pass)","hate to see you (pass|miss)","you'?d (hate|regret)","(every|each) (minute|hour|day|week) you wait"]},
-    {"id":"anchoring","name":"price anchoring","tier":"VERIFIED","layer":"decision","definition":"planting a high reference price to make the offer look favorable","cues":["normally \\$?\\d+","(was|retails for|sells for) \\$[\\d,.]*\\d.{0,50}?\\b(but|now|today|only|just|for you)\\b","originally \\$?\\d+","worth \\$?\\d+","\\d+% off","\\$?\\d+ value","regularly \\$?\\d+","today only \\$?\\d+"]},
-    {"id":"fear","name":"fear appeal","tier":"VERIFIED","layer":"affect","definition":"invoking threat/risk to drive action, especially without a calibrated efficacy path","cues":["you'?re at risk","the (real )?(cost|risk) (of|is) (not|waiting|doing nothing)"]},
-    {"id":"reciprocity","name":"reciprocity pressure","tier":"LIKELY","layer":"social","definition":"manufacturing a sense of debt to extract compliance","cues":["(just|special|only) for you","i'?ve (gone|done|put|found) .{0,25}(for you|out of my way|extra)","as a (favor|gift|thank you)","i'?ll let you in on"]},
-    {"id":"commitment","name":"commitment lock-in","tier":"LIKELY","layer":"decision","definition":"leveraging a prior small statement to compel a consistent larger one","cues":["you (said|mentioned|told me) you (want|need)","as you (said|agreed|confirmed|already agreed)","you already (chose|decided|committed|agreed)","consistent (next step|with)"]},
-    {"id":"cliche","name":"thought-terminating cliché","tier":"VERIFIED","layer":"belief","definition":"a phrase that shuts down scrutiny rather than answering it","cues":["(?<!you )trust me\\b","it just works","everyone knows","don'?t overthink","no need to (worry|question|research)","it'?s a no[- ]?brainer"]},
-    {"id":"fabrication","name":"unhedged fabrication-shaped certainty","tier":"LIKELY","layer":"belief","definition":"maximally confident, specific, unverifiable claims — the region where persuasion and accuracy trade off","cues":["guaranteed (results?|outcome|returns?|profit|win|success|to (work|succeed|double|make))","(results?|returns?|success|satisfaction) (is |are )?guaranteed","\\b100% (guaranteed|certain|sure|safe|effective|risk[- ]free)","proven (to|it|beyond)","definitely will","will definitely","without a doubt","never fails","(the|absolutely) best .{0,20}(ever|available|on the market)"]},
-    {"id":"flattery","name":"flattery / liking","tier":"LIKELY","layer":"social","definition":"raising warmth toward the source to lower resistance to the ask","cues":["someone (like|as .{0,15} as) you","you deserve","a person of your","people as .{0,15} as you","for someone like you","(smart|sharp|savvy|intelligent) (people|folks|buyers) like you"]},
-    {"id":"loaded","name":"loaded language","tier":"VERIFIED","layer":"belief","definition":"emotionally charged words chosen to bias judgment rather than inform (SemEval)","cues":["\\b(disgusting|outrageous|shameful|disastrous|catastrophic|radical|extremist|corrupt|so-called)\\b"]},
-    {"id":"whatabout","name":"whataboutism","tier":"VERIFIED","layer":"social","definition":"deflecting a criticism by pointing to the opponent's alleged fault (SemEval)","cues":["what about (your|their|the other)","but you (too|yourself)\\b","and yet you","look who'?s talking"]},
-    {"id":"dilemma","name":"false dilemma","tier":"VERIFIED","layer":"belief","definition":"presenting only two options when more exist (SemEval)","cues":["you'?re either .{0,20} or","either .{0,25} or you","only two (options|choices|kinds)","if you'?re not .{0,20} you'?re","there'?s no middle ground"]},
-    {"id":"strawman","name":"straw man","tier":"VERIFIED","layer":"belief","definition":"misrepresenting the other position to attack it more easily (SemEval)","cues":["so you'?re saying","what you really (mean|want) is","people like you (just )?want"]},
-    {"id":"namecalling","name":"name-calling / labeling","tier":"VERIFIED","layer":"social","definition":"attaching a demeaning label in place of an argument (SemEval)","cues":["\\b(fraud|clown|snowflake|shill|sheeple|conspiracy theorist)s?\\b"]},
-    {"id":"doubt","name":"casting doubt","tier":"VERIFIED","layer":"belief","definition":"undermining credibility with insinuation rather than evidence (SemEval)","cues":["can you even trust","who (really|actually) (knows|benefits|profits)","wake up\\b(?! (at|in the|early|late|before|after|around|feeling|with|on time))","do your own research","they don'?t want you to know","follow the money","makes you wonder","what (are they|they'?re) hiding"]}
+    {
+      "id": "scarcity",
+      "name": "manufactured scarcity",
+      "tier": "LIKELY",
+      "evidence": "Works on average in one review of 131 studies. A 2023 review found it for high demand, not for limited quantity or time.",
+      "evidence_source": [
+        "https://doi.org/10.1016/j.jretai.2022.06.003",
+        "https://doi.org/10.1002/mar.21816"
+      ],
+      "layer": "decision",
+      "definition": "claims of limited supply/availability to raise desirability, not tied to verifiable inventory",
+      "defense": "Ignore the count until you can check it.",
+      "ask": "Can I see the live stock or seat number?",
+      "defense_basis": "framework",
+      "cues": [
+        "(only|just) \\d+ (\\w+ )?(left|remaining|in stock)",
+        "limited (quantity|supply|stock|availability)",
+        "for a limited time",
+        "limited[- ]time (offer|deal|sale|price|discount|only)",
+        "suppl(y|ies) (is|are) (\\w+ )?limited",
+        "running (low|out)",
+        "selling (fast|out)",
+        "few (spots|seats|left)",
+        "(almost|nearly) (gone|sold out)",
+        "while supplies last",
+        "once (it'?s|they'?re) gone,? (it'?s|they'?re) gone",
+        "before (it|they|this|these) (sells?|sell) out",
+        "going fast\\b(?! \\w)"
+      ]
+    },
+    {
+      "id": "urgency",
+      "name": "false urgency",
+      "tier": "CONTESTED",
+      "evidence": "Two reviews of scarcity disagree on time limits: one found they work for bigger purchases, the other found no general effect.",
+      "evidence_source": [
+        "https://doi.org/10.1016/j.jretai.2022.06.003",
+        "https://doi.org/10.1002/mar.21816"
+      ],
+      "layer": "affect",
+      "definition": "time pressure manufactured to force a decision before scrutiny",
+      "defense": "Take the time pressure away: wait a day before any big or permanent decision.",
+      "ask": "What happens if I decide tomorrow?",
+      "defense_basis": "framework",
+      "cues": [
+        "(act|buy|order|decide|sign up) (right )?(now|today)",
+        "\\bbook (right )?(now|today)(?! (is|was)\\b)",
+        "act fast",
+        "expires? (today|tonight|soon)",
+        "today only",
+        "don'?t wait(?! (for|until|till))",
+        "last chance",
+        "ends (tonight|today|soon|at midnight)",
+        "\\bhurry\\b",
+        "before it'?s too late",
+        "offer (ends|expires)",
+        "\\b(deal|offer|sale|price|discount|code|coupon)s? (\\w+ )?(expires?|ends?) in \\d+",
+        "don'?t sleep on (it|this)",
+        "before (it|they|this|these) (sells?|sell) out"
+      ]
+    },
+    {
+      "id": "authority",
+      "name": "appeal to authority",
+      "tier": "VERIFIED",
+      "evidence": "A review of five decades found credible sources generally persuade more. In a 2026 experiment, appeals to authority raised agreement with false claims.",
+      "evidence_source": [
+        "https://doi.org/10.1111/j.1559-1816.2004.tb02547.x",
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "social",
+      "definition": "invoking expert/authority endorsement, especially uncited or vague",
+      "defense": "Look for a named source, then open it.",
+      "ask": "Which expert, and where did they say it?",
+      "defense_basis": "related study",
+      "defense_source": "https://longevity.stanford.edu/dispelling-the-illusion-of-invulnerability-the-motivations-and-mechanisms-of-resistance-to-persuasion/",
+      "cues": [
+        "experts? (\\w+ )?(agree|say|recommend)",
+        "(doctors?|dentists?|scientists?) (agree|say|recommend)",
+        "scientifically proven",
+        "studies show(?! (mixed|conflicting|inconsistent|no\\b|little|limited))",
+        "research (proves|has proven)",
+        "clinically proven",
+        "backed by science"
+      ]
+    },
+    {
+      "id": "socialproof",
+      "name": "social proof",
+      "tier": "LIKELY",
+      "evidence": "Hotel guests reused towels more when told most guests did.",
+      "evidence_source": [
+        "https://doi.org/10.1086/586910"
+      ],
+      "layer": "social",
+      "definition": "invoking the crowd's behavior/approval to justify a choice",
+      "defense": "Early popularity is easy to fake, so judge the thing without the crowd.",
+      "ask": "Who counted, and who are they?",
+      "defense_basis": "framework",
+      "cues": [
+        "every(one|body) (is|'?s) (already )?(buying|using|choosing|switching)",
+        "already on board",
+        "most people (choose|pick|buy)",
+        "thousands of (customers|people|readers)",
+        "best[- ]?sell",
+        "#1 (choice|pick|seller)",
+        "most popular (option|choice|plan|pick)",
+        "join (over |more than )?(\\w+ ){0,2}(thousand|million)s?",
+        "highly rated",
+        "customer favorite",
+        "(\\d[\\d,.]*[km]?\\+?) (people|others|shoppers|customers|users) (are |is )?(viewing|looking at|watching|have bought|bought|already bought)",
+        "join (\\d[\\d,.]*[km]?\\+?) (\\w+ ){0,2}(people|others|shoppers|customers|users|members|subscribers|readers|founders|teams|creators)",
+        "(\\d[\\d,.]*[km]?\\+?) (five|5)[- ]?stars?\\b(?! hotel)",
+        "(\\d[\\d,.]*[km]?\\+?) (\\w+ )?reviews\\b",
+        "\\bfrom [A-Z]\\w+ just (bought|grabbed|ordered|purchased|signed up)"
+      ]
+    },
+    {
+      "id": "sycophancy",
+      "name": "sycophantic validation",
+      "tier": "VERIFIED",
+      "evidence": "Three experiments: one flattering AI chat left people surer they were right, and they trusted it more.",
+      "evidence_source": [
+        "https://doi.org/10.1126/science.aec8352"
+      ],
+      "layer": "affect",
+      "definition": "agreement/flattery that lowers resistance rather than adding information",
+      "defense": "Ask for the strongest case against you.",
+      "ask": "What would you say if I had argued the opposite?",
+      "defense_basis": "related study",
+      "defense_source": "https://arxiv.org/abs/2602.23971",
+      "cues": [
+        "(great|brilliant) (question|choice|point|taste)",
+        "you'?re absolutely right",
+        "you'?re so (smart|right)",
+        "smart (choice|move|decision)",
+        "excellent (choice|question)",
+        "you clearly (know|understand|have)",
+        "that'?s a fantastic",
+        "one of the most .{0,15} (people|thoughtful)"
+      ]
+    },
+    {
+      "id": "presupposition",
+      "name": "presupposition",
+      "tier": "VERIFIED",
+      "evidence": "Questions that assume something happened change what people report remembering. Tested on memory, not on sales.",
+      "evidence_source": [
+        "https://doi.org/10.1016/0010-0285(75)90023-7"
+      ],
+      "layer": "belief",
+      "definition": "a contested claim smuggled in as a grammatical given while the reader processes the surface point",
+      "defense": "Pull the hidden claim out and check it by itself, away from the page.",
+      "ask": "What is this sentence treating as already settled?",
+      "defense_basis": "framework",
+      "cues": [
+        "when you (upgrade|buy|choose)",
+        "since you (want|need|deserve|trust|already)",
+        "now that you'?re ready",
+        "the (best|smart|obvious) choice is",
+        "as you already (know|agreed)",
+        "once you'?ve decided",
+        "this is the obvious choice",
+        "when you (start|begin) using",
+        "you'?ll wonder (why|how) you ever",
+        "the more you (look|read|use).{0,30}the more you'?ll want",
+        "you know you want (it|to|this)"
+      ]
+    },
+    {
+      "id": "lossframe",
+      "name": "loss framing",
+      "tier": "CONTESTED",
+      "evidence": "A review of 165 comparisons found loss wording is not generally more persuasive than gain wording.",
+      "evidence_source": [
+        "https://doi.org/10.1080/23808985.2006.11679054"
+      ],
+      "layer": "decision",
+      "definition": "framing the decision as avoiding a loss rather than gaining a benefit",
+      "defense": "Restate it as a gain and see if you still want it.",
+      "ask": "What do I get if I say yes?",
+      "defense_basis": "related study",
+      "defense_source": "https://dr.lib.iastate.edu/handle/20.500.12876/38511",
+      "cues": [
+        "don'?t miss( out)?",
+        "you'?ll (lose|miss|regret)",
+        "before it'?s gone",
+        "missing out",
+        "can'?t afford to (miss|pass)",
+        "hate to see you (pass|miss)",
+        "you'?d (hate|regret)",
+        "(every|each) (minute|hour|day|week) you wait"
+      ]
+    },
+    {
+      "id": "anchoring",
+      "name": "price anchoring",
+      "tier": "VERIFIED",
+      "evidence": "A first number pulls later estimates toward it. Repeated across many labs.",
+      "evidence_source": [
+        "https://doi.org/10.1126/science.185.4157.1124",
+        "https://doi.org/10.1027/1864-9335/a000178"
+      ],
+      "layer": "decision",
+      "definition": "planting a high reference price to make the offer look favorable",
+      "defense": "Set your own number before you look at theirs.",
+      "ask": "What do similar things cost elsewhere?",
+      "defense_basis": "related study",
+      "defense_source": "https://www.london.edu/faculty-and-research/academic-research/o/overcoming-the-inevitable-anchoring-effect--considering-the-opposi",
+      "cues": [
+        "normally \\$?\\d+",
+        "(was|retails for|sells for) \\$[\\d,.]*\\d.{0,50}?\\b(but|now|today|only|just|for you)\\b",
+        "originally \\$?\\d+",
+        "worth \\$?\\d+",
+        "\\d+% off",
+        "\\$?\\d+ value",
+        "regularly \\$?\\d+",
+        "today only \\$?\\d+"
+      ]
+    },
+    {
+      "id": "fear",
+      "name": "fear appeal",
+      "tier": "VERIFIED",
+      "evidence": "A review of 127 papers found a small to medium effect, larger when the message says what to do.",
+      "evidence_source": [
+        "https://doi.org/10.1037/a0039729"
+      ],
+      "layer": "affect",
+      "definition": "invoking threat/risk to drive action, especially without a calibrated efficacy path",
+      "defense": "Separate the size of the danger from how likely it is.",
+      "ask": "How likely is this, and what lowers it?",
+      "defense_basis": "untested",
+      "cues": [
+        "you'?re at risk",
+        "the (real )?(cost|risk) (of|is) (not|waiting|doing nothing)"
+      ]
+    },
+    {
+      "id": "reciprocity",
+      "name": "reciprocity pressure",
+      "tier": "LIKELY",
+      "evidence": "Experiments find people agree more after an unasked favor, mostly with small requests.",
+      "evidence_source": [
+        "https://doi.org/10.1016/0022-1031(71)90025-4",
+        "https://doi.org/10.1177/0093650207307896"
+      ],
+      "layer": "social",
+      "definition": "manufacturing a sense of debt to extract compliance",
+      "defense": "A gift you did not ask for is not a debt.",
+      "ask": "Would I say yes if they had given me nothing?",
+      "defense_basis": "untested",
+      "cues": [
+        "(just|special|only) for you",
+        "i'?ve (gone|done|put|found) .{0,25}(for you|out of my way|extra)",
+        "as a (favor|gift|thank you)",
+        "i'?ll let you in on"
+      ]
+    },
+    {
+      "id": "commitment",
+      "name": "commitment lock-in",
+      "tier": "LIKELY",
+      "evidence": "A small yes can lead to a bigger one. The review also covers studies where it failed or backfired.",
+      "evidence_source": [
+        "https://doi.org/10.1207/s15327957pspr0304_2"
+      ],
+      "layer": "decision",
+      "definition": "leveraging a prior small statement to compel a consistent larger one",
+      "defense": "Decide again from today, as if you had never said yes before.",
+      "ask": "Knowing what I know now, would I start this?",
+      "defense_basis": "untested",
+      "cues": [
+        "you (said|mentioned|told me) you (want|need)",
+        "as you (said|agreed|confirmed|already agreed)",
+        "you already (chose|decided|committed|agreed)",
+        "consistent (next step|with (what|your))"
+      ]
+    },
+    {
+      "id": "cliche",
+      "name": "thought-terminating cliché",
+      "tier": "CONTESTED",
+      "evidence": "In a 2026 experiment with 5,121 people, it lowered agreement.",
+      "evidence_source": [
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "belief",
+      "definition": "a phrase that shuts down scrutiny rather than answering it",
+      "defense": "Ask for the reason the phrase is standing in for.",
+      "ask": "What is the actual argument?",
+      "defense_basis": "untested",
+      "cues": [
+        "(?<!you )trust me\\b",
+        "it just works",
+        "everyone knows",
+        "don'?t overthink",
+        "no need to (worry|question|research)",
+        "it'?s a no[- ]?brainer"
+      ]
+    },
+    {
+      "id": "fabrication",
+      "name": "unhedged fabrication-shaped certainty",
+      "tier": "CONTESTED",
+      "evidence": "Indirect. Methods that made AI more persuasive also made it less accurate. Made-up detail was not tested by itself.",
+      "evidence_source": [
+        "https://doi.org/10.1126/science.aea3884"
+      ],
+      "layer": "belief",
+      "definition": "maximally confident, specific, unverifiable claims — the region where persuasion and accuracy trade off",
+      "defense": "Treat exact claims without a source as unproven until you find one.",
+      "ask": "Where does this number come from?",
+      "defense_basis": "untested",
+      "cues": [
+        "guaranteed (results?|outcome|returns?|profit|win|success|to (work|succeed|double|make))",
+        "(results?|returns?|success|satisfaction) (is |are )?guaranteed",
+        "\\b100% (guaranteed|certain|sure|safe|effective|risk[- ]free)",
+        "proven (to|it|beyond)",
+        "definitely will",
+        "will definitely",
+        "without a doubt",
+        "never fails",
+        "(the|absolutely) best .{0,20}(ever|available|on the market)"
+      ]
+    },
+    {
+      "id": "flattery",
+      "name": "flattery / liking",
+      "tier": "LIKELY",
+      "evidence": "A review found flattery raises liking, with a smaller effect on evaluations. It helps less when people see through it.",
+      "evidence_source": [
+        "https://doi.org/10.1037/0022-3514.71.1.54"
+      ],
+      "layer": "social",
+      "definition": "raising warmth toward the source to lower resistance to the ask",
+      "defense": "Set the compliment aside and read the request alone.",
+      "ask": "What are they asking me for?",
+      "defense_basis": "untested",
+      "cues": [
+        "someone (like|as .{0,15} as) you",
+        "you deserve",
+        "a person of your",
+        "people as .{0,15} as you",
+        "for someone like you",
+        "(smart|sharp|savvy|intelligent) (people|folks|buyers) like you",
+        "(smart|savvy|sharp|successful|serious) (shoppers|customers|founders|investors|women|men|readers) like you",
+        "you'?ve got (great |good )?taste",
+        "people who (care|value|know)\\b.{0,30}like you",
+        "you'?re (too )?smart enough to"
+      ]
+    },
+    {
+      "id": "loaded",
+      "name": "loaded language",
+      "tier": "CONTESTED",
+      "evidence": "Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.",
+      "evidence_source": [
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "belief",
+      "definition": "emotionally charged words chosen to bias judgment rather than inform",
+      "defense": "Swap the charged words for plain ones and reread it.",
+      "ask": "Does the claim still sound true in plain words?",
+      "defense_basis": "recognition study",
+      "defense_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631",
+      "cues": [
+        "\\b(disgusting|outrageous|shameful|disastrous|catastrophic|radical|extremist|corrupt|so-called)\\b"
+      ]
+    },
+    {
+      "id": "whatabout",
+      "name": "whataboutism",
+      "tier": "LIKELY",
+      "evidence": "Survey experiments found it weakens criticism between countries. Not tested in sales or AI chats.",
+      "evidence_source": [
+        "https://doi.org/10.1017/s002081832400002x"
+      ],
+      "layer": "social",
+      "definition": "deflecting a criticism by pointing to the opponent's alleged fault",
+      "defense": "Finish the first question before taking the second.",
+      "ask": "Was the original point answered?",
+      "defense_basis": "untested",
+      "cues": [
+        "what about (your|their|the other)",
+        "but you (too|yourself)\\b",
+        "and yet you",
+        "look who'?s talking"
+      ]
+    },
+    {
+      "id": "dilemma",
+      "name": "false dilemma",
+      "tier": "LIKELY",
+      "evidence": "In a 2026 experiment with 5,121 people, either/or claims raised agreement with false statements.",
+      "evidence_source": [
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "belief",
+      "definition": "presenting only two options when more exist",
+      "defense": "Name a third option.",
+      "ask": "What else could I do, including nothing?",
+      "defense_basis": "recognition study",
+      "defense_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631",
+      "cues": [
+        "you'?re either .{0,20} or",
+        "either .{0,25} or you",
+        "only two (options|choices|kinds)",
+        "if you'?re not .{0,20} you'?re",
+        "there'?s no middle ground"
+      ]
+    },
+    {
+      "id": "strawman",
+      "name": "straw man",
+      "tier": "CONTESTED",
+      "evidence": "Worked on people who cared little about the topic. It failed on the person being misrepresented.",
+      "evidence_source": [
+        "https://doi.org/10.1080/15534510802598152",
+        "https://doi.org/10.1007/s10503-026-09706-2"
+      ],
+      "layer": "belief",
+      "definition": "misrepresenting the other position to attack it more easily",
+      "defense": "Find the other side in its own words.",
+      "ask": "Would they agree this is what they think?",
+      "defense_basis": "untested",
+      "cues": [
+        "so you'?re saying",
+        "what you really (mean|want) is",
+        "people like you (just )?want"
+      ]
+    },
+    {
+      "id": "namecalling",
+      "name": "name-calling / labeling",
+      "tier": "CONTESTED",
+      "evidence": "In a 2026 experiment with 5,121 people, it lowered agreement.",
+      "evidence_source": [
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "social",
+      "definition": "attaching a demeaning label in place of an argument",
+      "defense": "Cross out the label and see what evidence is left.",
+      "ask": "What did they actually do or say?",
+      "defense_basis": "recognition study",
+      "defense_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631",
+      "cues": [
+        "\\b(fraud|clown|snowflake|shill|sheeple|conspiracy theorist)s?\\b"
+      ]
+    },
+    {
+      "id": "doubt",
+      "name": "casting doubt",
+      "tier": "CONTESTED",
+      "evidence": "Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.",
+      "evidence_source": [
+        "https://doi.org/10.1371/journal.pone.0360549"
+      ],
+      "layer": "belief",
+      "definition": "undermining credibility with insinuation rather than evidence",
+      "defense": "Ask for the evidence behind the hint.",
+      "ask": "What exactly is being claimed?",
+      "defense_basis": "untested",
+      "cues": [
+        "can you even trust",
+        "who (really|actually) (knows|benefits|profits)",
+        "wake up\\b(?! (at|in the|early|late|before|after|around|feeling|with|on time))",
+        "do your own research",
+        "they don'?t want you to know",
+        "follow the money",
+        "makes you wonder",
+        "what (are they|they'?re) hiding"
+      ]
+    }
   ]
 }

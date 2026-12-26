@@ -120,6 +120,7 @@ def main(argv):
         if gold - pred: print(f"      missed:         {sorted(gold - pred)}")
     if "--json" in argv:
         out = argv[argv.index("--json") + 1]
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
             json.dump({"metrics": metrics, "cases": cases}, f, indent=1, ensure_ascii=False)
         print(f"\nwrote {out}")
