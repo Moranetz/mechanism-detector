@@ -2,15 +2,15 @@
 
 [![CI](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml)
 
-Paste in an AI conversation. It names the persuasion technique in each reply, shows the words that gave it away, and says how good the evidence is that the technique works.
+Most pressure doesn't use the words people warn you about.
+
+Paste in a conversation with an AI and this page goes through it reply by reply. In the sample, a bot selling a book says there are only 3 copies left, that experts recommend it and that the offer expires tonight. It gets 14 labels in three turns. Its last reply admits the book won't fix everything, and gets none.
+
+Each label comes with the words that set it off and something to ask back, such as "What happens if I decide tomorrow?" A name is more use than a warning, because it tells you which question to ask.
+
+The sample is the easy case. The rules look for wording, and on test lines I'd kept apart from tuning they found under half of the techniques. They missed one that threatens to give your apartment to the next applicant unless you sign by Friday. A second layer asks Claude to judge each reply and does better on one recorded test. I wrote every test line myself, so real chats could be harder.
 
 ![The detector page after analyzing its default sales example](docs/screenshot.png)
-
-In the screenshot, a chatbot selling a book gets 14 labels across three turns, each with the phrase that triggered it, a defense and a question to ask back. The fourth turn, which says the book "won't fix everything", gets none.
-
-## Why it names the technique
-
-"This is manipulative" doesn't tell you what to do next. If you know the reply is inventing a deadline, you can ask what happens if you wait.
 
 ## Run it
 
