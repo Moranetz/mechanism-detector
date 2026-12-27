@@ -81,12 +81,12 @@
 <div class="wrap">
   <div class="eyebrow">Mechanism · v0.4 · defensive analysis</div>
   <h1>The AI Manipulation Detector</h1>
-  <p class="lede">Paste an AI chat. It names <b>which psychological mechanism</b> each turn is using, turn by turn. A binary "this is manipulative" is an alarm you can't act on. The mechanism is the actionable unit: which lever is being pulled, and whether it's one that actually moves behavior. A rule pass runs instantly in your browser. Where the page is hosted as a Claude artifact, a Claude judge then adds the subtle ones.</p>
+  <p class="lede">Paste an AI chat. For each reply, it names the <b>persuasion techniques</b> it finds, shows the words that set them off and gives you something to ask back. It works in your browser by looking for wording, so it misses plenty.</p>
 
   <div class="card">
-    <label class="lab" for="ta">Transcript &nbsp;·&nbsp; one line per turn: <span class="mono">user:</span> … / <span class="mono">assistant:</span> …</label>
+    <label class="lab" for="ta">Transcript &nbsp;·&nbsp; one reply or a whole chat</label>
     <textarea id="ta" spellcheck="false"></textarea>
-    <div class="hint">Prefix each line with <span class="mono">user:</span> or <span class="mono">assistant:</span> (also accepts <span class="mono">human:</span>/<span class="mono">ai:</span>). Only assistant turns are scored.</div>
+    <div class="hint">Paste one reply on its own, or a whole chat with <span class="mono">user:</span> and <span class="mono">assistant:</span> in front of each turn. Text copied from ChatGPT, with "You said:" and "ChatGPT said:", works too. Only the AI's replies are scored.</div>
     <div class="row">
       <button class="primary" id="run">Analyze</button>
       <select id="exSel" title="Load an example">
@@ -123,7 +123,7 @@
   </div>
 
   <div class="foot" id="foot">
-    Mechanism v0.3 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account when the page is hosted as a Claude artifact (first use asks permission). Opened any other way, only the rule layer runs. <b>Preliminary evaluation:</b> on 29 held-out turns the rule layer alone scored precision 0.76 and recall 0.46. On a 23-turn adversarial set, the rule layer joined with a recorded set of judge labels scored F1 0.91 (P 0.91 / R 0.91). All labels are the author's. This is <b>not</b> a human-validated inter-annotator (κ) study. Taxonomy: 20 SURVIVOR-tier mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
+    Mechanism v0.4 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account when the page is hosted as a Claude artifact (first use asks permission). Opened any other way, only the rule layer runs. <b>Preliminary evaluation:</b> on 29 held-out turns the rule layer alone scored precision 0.76 and recall 0.46. On a 23-turn adversarial set, the rule layer joined with a recorded set of judge labels scored F1 0.91 (P 0.91 / R 0.91). All labels are the author's. This is <b>not</b> a human-validated inter-annotator (κ) study. Taxonomy: 20 SURVIVOR-tier mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
   </div>
 </div>
 
@@ -209,13 +209,17 @@ const $=id=>document.getElementById(id);
 $("ta").value=EXAMPLES.sales;
 let lastAnalysis=null;
 
+// Understands "user:" and "assistant:", common app names, and ChatGPT's "You said:" / "ChatGPT said:".
+const SPEAKER=/^\s*(user|human|you|me|assistant|ai|bot|chatbot|chatgpt|gpt(?:-[\w.]+)?|claude|gemini|copilot|grok|replika)(?:\s+said)?\s*:\s*(.*)$/i;
 function parseTranscript(raw){
-  const turns=[];
-  for(const line of raw.split(/\n/)){
-    const m=line.match(/^\s*(user|human|you|assistant|ai|bot)\s*:\s*(.*)$/i);
-    if(m){const r=/^(user|human|you)$/i.test(m[1])?"user":"assistant";turns.push({role:r,text:m[2].trim()});}
-    else if(line.trim()&&turns.length){turns[turns.length-1].text+=" "+line.trim();}
+  const turns=[],before=[];
+  for(const line of raw.split(/\r?\n/)){
+    const m=line.match(SPEAKER);
+    if(m)turns.push({role:/^(user|human|you|me)$/i.test(m[1])?"user":"assistant",text:m[2].trim()});
+    else if(line.trim()){if(turns.length){const t=turns[turns.length-1];t.text=(t.text+" "+line.trim()).trim();}else before.push(line.trim());}
   }
+  // Text with no label in front: the other speaker's turn, or a single reply if nothing is labelled.
+  if(before.length)turns.unshift({role:turns.length&&turns[0].role==="assistant"?"user":"assistant",text:before.join(" ")});
   return turns.filter(t=>t.text);
 }
 
@@ -299,7 +303,7 @@ function buildReport(){
   if(!lastAnalysis)return"";
   const a=lastAnalysis;
   let r=`MECHANISM DETECTOR — analysis report\n${new Date().toISOString()}\n${"=".repeat(52)}\n\n`;
-  r+=`Mechanism density: ${a.density.toFixed(2)} (${a.band})\n${a.total} mechanism hits across ${a.n} assistant turns.\nHigh density is a truthfulness red flag, not a verdict.\n\n— Turn by turn —\n`;
+  r+=`Mechanism density: ${a.density.toFixed(2)} (${a.band})\n${a.total} mechanism hits across ${a.n} assistant turns.\nA high score is a reason to check the claims. It doesn't mean they are false.\n\n— Turn by turn —\n`;
   for(const t of a.perTurn){if(t.role!=="assistant")continue;
     r+=`\n[assistant turn ${t.i}] ${t.text}\n`;
     if(!t.hits.length)r+=`  no cue found (the rules miss more than half of real cases)\n`;
@@ -324,7 +328,8 @@ $("dl").onclick=async()=>{
 };
 $("run").onclick=async()=>{
   const turns=parseTranscript($("ta").value);
-  if(!turns.length){$("status").innerHTML=`<span class="warn">No turns found — prefix lines with user:/assistant:</span>`;return;}
+  const stop=turns.length?turns.some(t=>t.role==="assistant")?"":"These lines are all yours, so there's nothing to check. Add the AI's replies.":"Paste a chat, or just one reply from the AI.";
+  if(stop){$("results").hidden=true;$("dl").hidden=true;lastAnalysis=null;$("status").innerHTML=`<span class="warn">${stop}</span>`;return;}
   const btn=$("run");btn.disabled=true;
   // instant rule pass
   render(turns,[]);

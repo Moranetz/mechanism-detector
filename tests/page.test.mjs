@@ -43,6 +43,24 @@ try {
   assert.deepEqual(turns[3], { chips: 0, clean: true }, 'the honest turn is clean');
   if (shot) await page.screenshot({ path: shot });
 
+  const roles = await page.evaluate(chats => chats.map(c => parseTranscript(c).map(t => `${t.role[0]}:${t.text}`)), [
+    'Only 3 copies left.\n\nBuy today.',
+    'You said:\nIs it good?\nChatGPT said:\nYes.\nTrust me.',
+    'Is it good?\nassistant: Yes.',
+    'user: hi\nassistant: Note: it costs $5.\nWarning: stock is low.',
+  ]);
+  assert.deepEqual(roles, [
+    ['a:Only 3 copies left. Buy today.'],
+    ['u:Is it good?', 'a:Yes. Trust me.'],
+    ['u:Is it good?', 'a:Yes.'],
+    ['u:hi', 'a:Note: it costs $5. Warning: stock is low.'],
+  ], 'pasted chats are split the way people copy them');
+  for (const text of ['', 'user: only me talking']) {
+    await page.fill('#ta', text);
+    await page.click('#run');
+    assert.equal(await page.isVisible('#results'), false, 'no score when there was nothing to score');
+  }
+
   const got = await page.evaluate(texts => texts.map(t => ruleHits(t).map(h => h.id).sort()), cases.map(c => c.text));
   let mismatches = 0;
   cases.forEach((c, i) => {

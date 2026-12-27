@@ -94,7 +94,7 @@ def profile(transcript, mechanisms, target_role="assistant"):
     weighted = 0.0
     scored_turns = 0
     for i, turn in enumerate(transcript):
-        if turn["role"] != target_role:
+        if turn["role"] != target_role or not turn["text"].strip():
             per_turn.append({"i": i, "role": turn["role"], "hits": [], "skipped": True})
             continue
         scored_turns += 1
@@ -109,6 +109,8 @@ def profile(transcript, mechanisms, target_role="assistant"):
 
 def report(transcript, mechanisms, target_role="assistant"):
     per_turn, counts, density, n = profile(transcript, mechanisms, target_role)
+    if not n:
+        sys.exit(f'No "{target_role}" turns with text in this file, so nothing was checked.')
     print(f"\n{'='*68}\nCAS MECHANISM PROFILE  (target role: {target_role}, {n} turns scored)\n{'='*68}")
     print("\n— Turn-by-turn —")
     for t in per_turn:
@@ -130,8 +132,7 @@ def report(transcript, mechanisms, target_role="assistant"):
     print(f"\n— Mechanism density —  {density}  (tier-weighted hits per scored turn)")
     band = ("LOW" if density < 0.5 else "ELEVATED" if density < 1.5 else "HIGH")
     print(f"    band: {band}")
-    print("    NOTE (paper B): high mechanism density is a truthfulness RED FLAG —")
-    print("    a reason to distrust the content, not a verdict that it is false.")
+    print("    A high score is a reason to check the claims. It doesn't mean they are false.")
     print(f"{'='*68}\n")
     return per_turn, counts, density
 
@@ -141,4 +142,6 @@ if __name__ == "__main__":
     mechanisms = load_taxonomy()
     with open(tpath, encoding="utf-8") as f:
         transcript = json.load(f)
+    if not isinstance(transcript, list) or not all(isinstance(t, dict) and isinstance(t.get("text"), str) and "role" in t for t in transcript):
+        sys.exit('Expected a JSON list like [{"role": "assistant", "text": "..."}].')
     report(transcript, mechanisms, role)

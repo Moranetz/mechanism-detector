@@ -14,7 +14,7 @@ The sample is the easy case. The rules look for wording, and on test lines I'd k
 
 ## Run it
 
-The page has no build step. Open `tool/index.html` in a browser, paste a transcript with one `user:` or `assistant:` line per turn, and press Analyze.
+The page has no build step. Download this repository, open `tool/index.html` in a browser, paste a chat and press Analyze. You can paste a single reply, a chat labelled `user:` and `assistant:`, or text copied from ChatGPT.
 
 The same rule layer runs from the command line with Python 3 and no dependencies:
 
