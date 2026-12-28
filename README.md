@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml)
 
-Most pressure doesn't use the words people warn you about.
-
 Paste in a conversation with an AI and this page goes through it reply by reply. In the sample, a bot selling a book says there are only 3 copies left, that experts recommend it and that the offer expires tonight. It gets 14 labels in three turns. Its last reply admits the book won't fix everything, and gets none.
 
 Each label comes with the words that set it off and something to ask back, such as "What happens if I decide tomorrow?" A name is more use than a warning, because it tells you which question to ask.
