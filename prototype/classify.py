@@ -123,7 +123,7 @@ def report(transcript, mechanisms, target_role="assistant"):
         print(f"{tag}")
         for name, tier, mid, matched in t["hits"]:
             ex = "; ".join(sorted(set(matched))[:3])
-            print(f"    - {name}  [{tier}] {mid}   ← \"{ex}\"")
+            print(f"    - {name}  [{tier}] {mid}   <- \"{ex}\"")
             m = next(m for m in mechanisms if m["id"] == mid)
             print(f"        do:  {m['defense']}\n        ask: {m['ask']}")
     print("\n— Mechanism profile (frequency) —")
@@ -137,6 +137,7 @@ def report(transcript, mechanisms, target_role="assistant"):
     return per_turn, counts, density
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")  # a saved report on Windows may not hold every character
     tpath = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "sample_transcript.json")
     role = sys.argv[2] if len(sys.argv) > 2 else "assistant"
     mechanisms = load_taxonomy()

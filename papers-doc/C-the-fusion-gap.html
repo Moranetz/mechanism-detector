@@ -334,33 +334,34 @@ exploiting.</em> This is that.</p>
 <h2 data-number="6" id="a.-feasibility-a-running-prototype"><span
 class="header-section-number">6</span> 4a. Feasibility — a running
 prototype</h2>
-<p>The instrument is not only specified; a rule-based v0.2 runs today
-(<code>mechanism-co/prototype/</code>), on a unified 20-mechanism
-taxonomy (the 14 compliance/framing mechanisms plus the
-SemEval/Da San Martino argumentative set; DESERT folklore excluded by
-construction). It classifies a transcript turn by turn and emits a
-manipulation-mechanism profile with a tier-weighted density score; on a
-demonstration transcript it flags the persuasive turns and — the
-discriminating result — flags <strong>nothing</strong> on an honest,
-hedged turn.</p>
+<p><em>Figures dated September 2026, for the rules as they were then.
+The rules have changed since: on 29 held-out turns the current rule
+layer scores precision 0.76 and recall 0.46, and it flags 4 of 13 clean
+turns. The README has the current results.</em></p>
+<p>The instrument is not only specified; a rule-based prototype runs
+today (<code>prototype/</code>), on a unified 20-mechanism taxonomy (the
+14 compliance/framing mechanisms plus the SemEval/Da San Martino
+argumentative set; DESERT folklore excluded by construction). It
+classifies a transcript turn by turn and emits a manipulation-mechanism
+profile with a tier-weighted density score; on a demonstration
+transcript it flags the persuasive turns and — the discriminating result
+— flags <strong>nothing</strong> on an honest, hedged turn.</p>
 <p><strong>A first measured result, and the finding it forced.</strong>
 On a 12-turn author-built set the rule layer scored P 0.96 / R 0.88 / F1
-0.92 — but that set had cues tuned against it, so an
-<em>independent</em> adversarial set (23 turns, written by a separate
-agent to reword mechanisms past the regex and to include honest
-near-misses) was built to get the unbiased figure. On that set the rule
-layer scores <strong>P 1.00 / R 0.14 / F1 0.25</strong> (5 true
+0.92 — but that set had cues tuned against it, so a second, adversarial
+set (23 turns that reword mechanisms past the regex and include honest
+near-misses) was built to get a harder figure. On that set the rule
+layer scored <strong>P 1.00 / R 0.14 / F1 0.25</strong> (5 true
 positives, 0 false positives, 30 misses). The gap between the two
 numbers is the finding: <strong>the rule layer is a high-precision
-<em>floor</em>, not a detector</strong> — perfect precision (it never
-false-flagged an honest turn, including the adversarial near-misses),
-but it misses 6 in 7 real mechanisms once they are phrased without
-tell-tale keywords. This is load-bearing evidence <em>for the paper’s
-own thesis</em>: lexical rules cannot classify manipulation, so the
-LLM-judge layer is not an enhancement but the actual instrument.
-Evaluating the judge (an independent agent classifying the same 23-turn
-set from the text alone, scored against ground truth) gives the number
-that matters:</p>
+<em>floor</em>, not a detector</strong> — no false flags on those 23
+turns, including the near-misses, but it misses 6 in 7 real mechanisms
+once they are phrased without tell-tale keywords. This is load-bearing
+evidence <em>for the paper’s own thesis</em>: lexical rules cannot
+classify manipulation, so the LLM-judge layer is not an enhancement but
+the actual instrument. Evaluating the judge (an AI model labelling the
+same 23 turns from the text alone, scored against the set’s labels)
+gives the number that matters:</p>
 <table>
 <thead>
 <tr>
@@ -384,28 +385,27 @@ that matters:</p>
 <td>0.90</td>
 </tr>
 <tr>
-<td><strong>rule + judge (the product)</strong></td>
+<td><strong>rule + recorded judge labels</strong></td>
 <td><strong>0.91</strong></td>
 <td><strong>0.91</strong></td>
 <td><strong>0.91</strong></td>
 </tr>
 </tbody>
 </table>
-<p>On an adversarial set built to defeat the regex, the shipped detector
-scores <strong>F1 0.91</strong> (32 true positives, 3 false positives, 3
-misses). The judge supplies the recall the rule layer cannot (0.14 →
-0.89); the rule layer keeps precision high; the combination is balanced.
-The 3 false positives and 3 misses fall on genuinely contestable turns —
-a real limited-time offer read as manufactured urgency, a legitimate
-switching-cost caveat read as loss framing — exactly the cases where a
-fair human annotator would also split. <strong>Caveats, kept:</strong>
-this is one independent set, ~23 turns, single-annotator ground truth,
-judge run once; it is a preliminary self-evaluation,
-<strong>not</strong> a human-validated inter-annotator (κ) study across
-multiple annotators and larger corpora, which remains the next-phase
-step (§5). But it is a real, unbiased first measurement, and F1 0.91 on
-an adversarial set is a defensible floor for the claim that the
-instrument works.</p>
+<p>On an adversarial set built to defeat the regex, the rules plus one
+recorded set of judge labels score <strong>F1 0.91</strong> (32 true
+positives, 3 false positives, 3 misses). The judge supplies the recall
+the rule layer cannot (0.14 → 0.89); the rule layer keeps precision
+high; the combination is balanced. The 3 false positives and 3 misses
+fall on genuinely contestable turns — a real limited-time offer read as
+manufactured urgency, a legitimate switching-cost caveat read as loss
+framing — exactly the cases where a fair human annotator would also
+split. <strong>Caveats, kept:</strong> this is one set, 23 turns,
+single-annotator ground truth, judge run once; it is a preliminary
+self-evaluation, <strong>not</strong> a human-validated inter-annotator
+(κ) study across multiple annotators and larger corpora, which remains
+the next-phase step (§5). It is a first measurement of one recording,
+and no live run of the judge has been scored.</p>
 <h2 data-number="7" id="limitations"><span
 class="header-section-number">7</span> 5. Limitations</h2>
 <ul>
