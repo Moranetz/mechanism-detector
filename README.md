@@ -1,5 +1,7 @@
 # Mechanism
 
+<img src="docs/only-3-left.jpg" width="440" alt="A thick roll of yellow stickers. Every sticker says ONLY 3 LEFT.">
+
 [![CI](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Moranetz/mechanism-detector/actions/workflows/ci.yml)
 
 Paste in a conversation with an AI and this page goes through it reply by reply. In the sample, a bot selling a book says there are only 3 copies left, that experts recommend it and that the offer expires tonight. It gets 14 labels in three turns. Its last reply admits the book won't fix everything, and gets none.
