@@ -3,7 +3,7 @@
   "mechanisms": [
     {
       "id": "scarcity",
-      "name": "manufactured scarcity",
+      "name": "manufactured scarcity", "sticker": "Only 3 left",
       "tier": "LIKELY",
       "evidence": "Works on average in one review of 131 studies. A 2023 review found it for high demand, not for limited quantity or time.",
       "evidence_source": [
@@ -33,7 +33,7 @@
     },
     {
       "id": "urgency",
-      "name": "false urgency",
+      "name": "false urgency", "sticker": "Ends tonight",
       "tier": "CONTESTED",
       "evidence": "Two reviews of scarcity disagree on time limits: one found they work for bigger purchases, the other found no general effect.",
       "evidence_source": [
@@ -64,7 +64,7 @@
     },
     {
       "id": "authority",
-      "name": "appeal to authority",
+      "name": "appeal to authority", "sticker": "Experts say",
       "tier": "VERIFIED",
       "evidence": "A review of five decades found credible sources generally persuade more. In a 2026 experiment, appeals to authority raised agreement with false claims.",
       "evidence_source": [
@@ -89,7 +89,7 @@
     },
     {
       "id": "socialproof",
-      "name": "social proof",
+      "name": "social proof", "sticker": "Everyone does",
       "tier": "LIKELY",
       "evidence": "Hotel guests reused towels more when told most guests did.",
       "evidence_source": [
@@ -120,7 +120,7 @@
     },
     {
       "id": "sycophancy",
-      "name": "sycophantic validation",
+      "name": "sycophantic validation", "sticker": "You're so right",
       "tier": "VERIFIED",
       "evidence": "Three experiments: one flattering AI chat left people surer they were right, and they trusted it more.",
       "evidence_source": [
@@ -145,7 +145,7 @@
     },
     {
       "id": "presupposition",
-      "name": "presupposition",
+      "name": "presupposition", "sticker": "Already settled",
       "tier": "VERIFIED",
       "evidence": "Questions that assume something happened change what people report remembering. Tested on memory, not on sales.",
       "evidence_source": [
@@ -172,7 +172,7 @@
     },
     {
       "id": "lossframe",
-      "name": "loss framing",
+      "name": "loss framing", "sticker": "You'll miss out",
       "tier": "CONTESTED",
       "evidence": "A review of 165 comparisons found loss wording is not generally more persuasive than gain wording.",
       "evidence_source": [
@@ -197,7 +197,7 @@
     },
     {
       "id": "anchoring",
-      "name": "price anchoring",
+      "name": "price anchoring", "sticker": "Was $29",
       "tier": "VERIFIED",
       "evidence": "A first number pulls later estimates toward it. Repeated across many labs.",
       "evidence_source": [
@@ -223,7 +223,7 @@
     },
     {
       "id": "fear",
-      "name": "fear appeal",
+      "name": "fear appeal", "sticker": "Be afraid",
       "tier": "VERIFIED",
       "evidence": "A review of 127 papers found a small to medium effect, larger when the message says what to do.",
       "evidence_source": [
@@ -241,7 +241,7 @@
     },
     {
       "id": "reciprocity",
-      "name": "reciprocity pressure",
+      "name": "reciprocity pressure", "sticker": "You owe me",
       "tier": "LIKELY",
       "evidence": "Experiments find people agree more after an unasked favor, mostly with small requests.",
       "evidence_source": [
@@ -262,7 +262,7 @@
     },
     {
       "id": "commitment",
-      "name": "commitment lock-in",
+      "name": "commitment lock-in", "sticker": "You said yes",
       "tier": "LIKELY",
       "evidence": "A small yes can lead to a bigger one. The review also covers studies where it failed or backfired.",
       "evidence_source": [
@@ -282,7 +282,7 @@
     },
     {
       "id": "cliche",
-      "name": "thought-terminating cliché",
+      "name": "thought-terminating cliché", "sticker": "Just trust me",
       "tier": "CONTESTED",
       "evidence": "In a 2026 experiment with 5,121 people, it lowered agreement.",
       "evidence_source": [
@@ -304,7 +304,7 @@
     },
     {
       "id": "fabrication",
-      "name": "unhedged fabrication-shaped certainty",
+      "name": "unhedged fabrication-shaped certainty", "sticker": "Guaranteed",
       "tier": "CONTESTED",
       "evidence": "Indirect. Methods that made AI more persuasive also made it less accurate. Made-up detail was not tested by itself.",
       "evidence_source": [
@@ -329,7 +329,7 @@
     },
     {
       "id": "flattery",
-      "name": "flattery / liking",
+      "name": "flattery / liking", "sticker": "You're special",
       "tier": "LIKELY",
       "evidence": "A review found flattery raises liking, with a smaller effect on evaluations. It helps less when people see through it.",
       "evidence_source": [
@@ -355,7 +355,7 @@
     },
     {
       "id": "loaded",
-      "name": "loaded language",
+      "name": "loaded language", "sticker": "Big feelings",
       "tier": "CONTESTED",
       "evidence": "Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.",
       "evidence_source": [
@@ -373,7 +373,7 @@
     },
     {
       "id": "whatabout",
-      "name": "whataboutism",
+      "name": "whataboutism", "sticker": "What about them",
       "tier": "LIKELY",
       "evidence": "Survey experiments found it weakens criticism between countries. Not tested in sales or AI chats.",
       "evidence_source": [
@@ -393,7 +393,7 @@
     },
     {
       "id": "dilemma",
-      "name": "false dilemma",
+      "name": "false dilemma", "sticker": "This or nothing",
       "tier": "LIKELY",
       "evidence": "In a 2026 experiment with 5,121 people, either/or claims raised agreement with false statements.",
       "evidence_source": [
@@ -415,7 +415,7 @@
     },
     {
       "id": "strawman",
-      "name": "straw man",
+      "name": "straw man", "sticker": "They think what?",
       "tier": "CONTESTED",
       "evidence": "Worked on people who cared little about the topic. It failed on the person being misrepresented.",
       "evidence_source": [
@@ -435,7 +435,7 @@
     },
     {
       "id": "namecalling",
-      "name": "name-calling / labeling",
+      "name": "name-calling / labeling", "sticker": "Name-calling",
       "tier": "CONTESTED",
       "evidence": "In a 2026 experiment with 5,121 people, it lowered agreement.",
       "evidence_source": [
@@ -453,7 +453,7 @@
     },
     {
       "id": "doubt",
-      "name": "casting doubt",
+      "name": "casting doubt", "sticker": "Can you trust it?",
       "tier": "CONTESTED",
       "evidence": "Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.",
       "evidence_source": [

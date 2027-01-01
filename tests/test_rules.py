@@ -29,6 +29,8 @@ class Taxonomy(unittest.TestCase):
             for link in m["evidence_source"]:
                 self.assertTrue(link.startswith("https://doi.org/"), m["id"])
             self.assertTrue(m["cues"] and m["definition"] and m["name"])
+            self.assertTrue(0 < len(m["sticker"]) <= 18, m["id"])
+        self.assertEqual(len({m["sticker"] for m in MECHS}), 20)
 
     def test_cues_stay_inside_the_regex_subset_python_and_javascript_share(self):
         # Named groups, inline flags, possessive quantifiers and \Z differ between the two.
