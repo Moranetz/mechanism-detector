@@ -209,7 +209,7 @@
       "defense": "Set your own number before you look at theirs.",
       "ask": "What do similar things cost elsewhere?",
       "defense_basis": "related study",
-      "defense_source": "https://www.london.edu/faculty-and-research/academic-research/o/overcoming-the-inevitable-anchoring-effect--considering-the-opposi",
+      "defense_source": "https://doi.org/10.1177/01461672002611010",
       "cues": [
         "normally \\$?\\d+",
         "(was|retails for|sells for) \\$[\\d,.]*\\d.{0,50}?\\b(but|now|today|only|just|for you)\\b",
